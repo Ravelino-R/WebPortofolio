@@ -2,6 +2,12 @@
 
 Portofolio 3D interaktif Ravelino Radissey: pulau melayang, tiap bangunan berisi satu karya. Dibuat dengan Three.js dan Vite. Rancangan: `docs/rancangan.md`.
 
+![Pulau di siang hari, dengan balon udara, layang-layang, dan bangunan tiap proyek](docs/gambar/siang.jpg)
+
+Malam hari lampu bangunan menyala. Klik pohon di tengah untuk menerbangkan lentera.
+
+![Pulau di malam hari, dengan bulan, lampu bangunan, dan lentera yang terbang](docs/gambar/malam.jpg)
+
 ## Perintah
 
 Kalau Node dipasang lewat fnm, tambahkan `fnm exec --using=default` di depan, misalnya `fnm exec --using=default npm.cmd run dev`.
