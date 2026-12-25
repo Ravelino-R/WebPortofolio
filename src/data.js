@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'mesin', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -88,6 +88,32 @@ export const tempat = [
       { src: 'proyek/topupshop/lunas.jpg', alt: 'Struk lunas setelah pembayaran simulasi', w: 1440, h: 900 },
     ],
     tautan: [{ label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/TopUpShop' }],
+  },
+  {
+    id: 'mytube',
+    jenis: 'proyek',
+    bangunan: 'bioskop',
+    sudut: 60,
+    hadap: 20,
+    label: 'MyTube',
+    judul: 'MyTube',
+    ringkas: 'Situs berbagi video dengan bab, catatan, dan playlist.',
+    uraian:
+      'Penonton bisa mencatat momen penting tepat di detiknya, lalu kembali ke sana dengan sekali klik. Dua belas video bawaannya bukan rekaman, melainkan animasi yang digambar langsung oleh kode.',
+    fitur: [
+      'Pemutar buatan sendiri dengan bab, pilihan kecepatan, dan tombol pintas',
+      'Catatan yang menempel pada detik video',
+      'Playlist yang urutannya bisa diatur, riwayat, dan langganan',
+      'Unggah video, akun terpisah, serta mode terang dan gelap',
+    ],
+    teknologi: ['HTML', 'CSS', 'JavaScript', 'Canvas', 'IndexedDB'],
+    catatan: 'Ini demo tanpa server: akun, unggahan, dan catatan hanya tersimpan di browser. Kanal dan jumlah tontonannya contoh.',
+    gambar: [
+      { src: 'proyek/mytube/beranda.jpg', alt: 'Beranda MyTube dengan video pilihan dan kategori', w: 1440, h: 900 },
+      { src: 'proyek/mytube/nonton.jpg', alt: 'Halaman menonton dengan pemutar, bab, dan catatan', w: 1440, h: 900 },
+      { src: 'proyek/mytube/playlist.jpg', alt: 'Playlist MyTube dalam mode gelap', w: 1440, h: 900 },
+    ],
+    tautan: [], // repo masih privat
   },
   {
     id: 'tentang',

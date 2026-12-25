@@ -292,6 +292,60 @@ function mesin() {
   return g
 }
 
+// Bioskop terbuka: layar besar di belakang, bangku penonton dan proyektor di depan.
+function bioskop() {
+  const ungu = '#7c3aed', tua = '#3b1f78', muda = '#d8c7ff', krem = '#fff6e6', kayu = '#8a5a3c'
+  const g = grup(
+    kotak(3.4, 0.14, 2.7, '#e6dcf7', 0, 0, 0),
+    kotak(3.1, 0.12, 0.7, tua, 0, 0.14, -0.9),
+    // bingkai dan layar bergambar fajar
+    kotak(2.9, 1.9, 0.14, ungu, 0, 0.5, -1),
+    kotak(2.6, 1.5, 0.04, '#ffb27a', 0, 0.75, -0.92),
+    kotak(2.6, 0.55, 0.045, '#ff8f7d', 0, 0.75, -0.92),
+    jala(new THREE.CircleGeometry(0.36, 20), lampu, 0.35, 1.45, -0.893),
+    // garis waktu di bawah layar, dengan tanda bab
+    kotak(2.6, 0.08, 0.04, tua, 0, 0.58, -0.92),
+    kotak(1.5, 0.08, 0.05, lampu, -0.55, 0.58, -0.92),
+    // proyektor
+    kotak(0.05, 0.5, 0.05, '#22333a', 1.2, 0.14, 0.95),
+    kotak(0.34, 0.26, 0.46, '#4a3a6e', 1.2, 0.62, 0.95),
+    jala(new THREE.CylinderGeometry(0.08, 0.1, 0.12, 10).rotateX(Math.PI / 2), kaca, 1.2, 0.75, 0.67),
+    jala(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 14).rotateZ(Math.PI / 2), muda, 1.2, 1.02, 0.84),
+    jala(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 14).rotateZ(Math.PI / 2), muda, 1.2, 1.02, 1.1),
+  )
+  // punggung bukit di dalam layar
+  const bukit = (titik, warna, z) => {
+    const m = jala(new THREE.ShapeGeometry(new THREE.Shape(titik.map(([x, y]) => new THREE.Vector2(x, y)))), warna, 0, 0.75, z)
+    m.castShadow = false
+    g.add(m)
+  }
+  bukit([[-1.3, 0], [1.3, 0], [1.3, 0.55], [0.85, 0.75], [0.3, 0.42], [-0.35, 0.8], [-0.9, 0.5], [-1.3, 0.65]], '#8a5bc4', -0.885)
+  bukit([[-1.3, 0], [1.3, 0], [1.3, 0.25], [0.7, 0.48], [0, 0.2], [-0.7, 0.45], [-1.3, 0.2]], '#4a2f8a', -0.88)
+  // tiang dan untaian lampu
+  for (const x of [-1.58, 1.58]) g.add(kotak(0.09, 2.6, 0.09, kayu, x, 0.14, -1))
+  for (let i = 0; i <= 8; i++) {
+    const u = i / 8
+    g.add(jala(new THREE.IcosahedronGeometry(0.055, 0), lampu, -1.58 + u * 3.16, 2.74 - Math.sin(u * Math.PI) * 0.2, -1))
+  }
+  // dua baris bangku menghadap layar
+  for (const [z, warna] of [[0.05, '#e4483b'], [0.75, '#ffbe3d']]) for (const x of [-1.1, -0.5, 0.1]) {
+    g.add(kotak(0.46, 0.2, 0.36, warna, x, 0.14, z), kotak(0.46, 0.34, 0.1, warna, x, 0.3, z + 0.2))
+  }
+  // popcorn
+  g.add(tabung(0.15, 0.11, 0.28, '#e4483b', 0.68, 0.14, 0.9, 8))
+  for (const [x, y, z] of [[0.62, 0.45, 0.88], [0.74, 0.45, 0.92], [0.68, 0.5, 0.86], [0.68, 0.46, 0.98]]) g.add(jala(new THREE.IcosahedronGeometry(0.075, 0), krem, x, y, z))
+  // Tombol putar yang melayang. dunia.js menggerakkan grup ini di sekitar y = 2.
+  const segitiga = new THREE.Shape([new THREE.Vector2(-0.13, -0.2), new THREE.Vector2(0.23, 0), new THREE.Vector2(-0.13, 0.2)])
+  const apung = grup(
+    jala(new THREE.CylinderGeometry(0.42, 0.42, 0.14, 24).rotateX(Math.PI / 2), ungu, 0, 1.1, 0),
+    jala(new THREE.ExtrudeGeometry(segitiga, { depth: 0.22, bevelEnabled: false }), krem, 0, 1.1, -0.11),
+  )
+  apung.position.set(0, 2, -1)
+  g.add(apung)
+  g.userData.apung = apung
+  return g
+}
+
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
 // Anak di `kecuali` tetap terpisah karena bergerak sendiri.
 export function gabung(g, kecuali = []) {
@@ -316,7 +370,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 13.6
