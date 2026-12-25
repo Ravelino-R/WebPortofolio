@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -114,6 +114,36 @@ export const tempat = [
       { src: 'proyek/mytv/playlist.jpg', alt: 'Playlist MyTV dalam mode gelap', w: 1440, h: 900 },
     ],
     tautan: [{ label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/MyTV' }],
+  },
+  {
+    id: 'lapang',
+    jenis: 'proyek',
+    bangunan: 'lapangan',
+    sudut: 120,
+    hadap: 5,
+    label: 'Lapang',
+    judul: 'Lapang',
+    ringkas: 'Demo booking lapangan badminton. Jam yang sama tidak bisa dipesan dua orang.',
+    uraian:
+      'Pemesan memilih jam kosong dari HP tanpa membuat akun. Kalau dua orang memesan jam yang sama bersamaan, database menerima satu dan menolak yang lain.',
+    fitur: [
+      'Jadwal langsung: jam yang baru dipesan orang lain berubah menjadi "terisi" tanpa memuat ulang',
+      'Dobel booking ditolak oleh database, bukan hanya oleh tampilannya',
+      'Halaman pemilik untuk mencatat pesanan telepon, hari libur, dan harga',
+      'Simulasi bayar lewat QR atau transfer, dengan batas waktu 15 menit',
+    ],
+    teknologi: ['Astro', 'TypeScript', 'Supabase', 'PostgreSQL'],
+    catatan: 'Ini demo: GOR contoh berlaku 24 jam, lalu terhapus. Pembayarannya simulasi, tanpa uang sungguhan.',
+    gambar: [
+      { src: 'proyek/lapang/jadwal.jpg', alt: 'Jadwal tiga lapangan dengan dua jam terpilih di Lap 1', w: 1440, h: 900 },
+      { src: 'proyek/lapang/bayar.jpg', alt: 'Halaman menunggu pembayaran simulasi dengan QR dan sisa waktu', w: 1440, h: 900 },
+      { src: 'proyek/lapang/pemilik.jpg', alt: 'Halaman pemilik dengan pesanan per lapangan dan rincian satu pesanan', w: 1440, h: 900 },
+      { src: 'proyek/lapang/ponsel.jpg', alt: 'Jadwal, isian pesanan, dan pembayaran Lapang di layar ponsel', w: 1440, h: 900 },
+    ],
+    tautan: [
+      { label: 'Coba situsnya', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/Lapang/' },
+      { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/Lapang' },
+    ],
   },
   {
     id: 'tentang',

@@ -433,6 +433,64 @@ function bioskop() {
   })
 }
 
+// Lapangan badminton, sedikit serong supaya net dan lintasan koknya terlihat dari depan.
+function lapangan() {
+  const hijau = '#0b7a55', putih = '#ffffff', tua = '#0b2a21', SERONG = -0.4
+  const g = grup(
+    kotak(3.4, 0.12, 2.4, '#dfe8e3', 0, 0, 0),
+    kotak(2.9, 0.03, 1.66, hijau, 0, 0.12, 0),
+    // tiang net dan pita atasnya
+    tabung(0.035, 0.035, 0.68, tua, 0, 0.12, -0.84, 6),
+    tabung(0.035, 0.035, 0.68, tua, 0, 0.12, 0.84, 6),
+    kotak(0.035, 0.07, 1.66, putih, 0, 0.73, 0),
+  )
+  // garis memanjang, garis melintang, dan garis tengah
+  for (const z of [-0.74, -0.6, 0.6, 0.74]) g.add(kotak(2.68, 0.01, 0.035, putih, 0, 0.15, z))
+  for (const x of [-1.32, -1.14, -0.42, 0.42, 1.14, 1.32]) g.add(kotak(0.035, 0.01, 1.5, putih, x, 0.15, 0))
+  for (const x of [-0.87, 0.87]) g.add(kotak(0.9, 0.01, 0.035, putih, x, 0.15, 0))
+  // anyaman net
+  for (let i = 1; i < 14; i++) g.add(kotak(0.012, 0.36, 0.014, tua, 0, 0.38, -0.84 + i * 0.12))
+  for (let i = 0; i < 4; i++) g.add(kotak(0.012, 0.014, 1.66, tua, 0, 0.38 + i * 0.1, 0))
+  // empat lampu sorot menunduk ke tengah lapangan; nyalanya tembus ke belakang supaya terlihat dari semua sisi
+  for (const x of [-1.58, 1.58]) for (const z of [-1.08, 1.08]) {
+    const kepala = grup(kotak(0.42, 0.26, 0.08, tua, 0, -0.13, 0), kotak(0.16, 0.18, 0.14, lampu, -0.1, -0.09, 0), kotak(0.16, 0.18, 0.14, lampu, 0.1, -0.09, 0))
+    kepala.position.set(x, 2.15, z)
+    kepala.rotation.set(0.45, Math.atan2(-x, -z), 0, 'YXZ')
+    g.add(tabung(0.028, 0.042, 2, tua, x, 0.12, z, 6), kepala)
+  }
+  // bangku pemain
+  for (const x of [-0.75, 0.75]) g.add(kotak(0.7, 0.06, 0.2, '#e8502f', x, 0.28, -1.02), kotak(0.06, 0.16, 0.16, tua, x - 0.28, 0.12, -1.02), kotak(0.06, 0.16, 0.16, tua, x + 0.28, 0.12, -1.02))
+  g.children.forEach((o) => { o.position.applyAxisAngle(ATAS, SERONG); o.rotation.order = 'YXZ'; o.rotation.y += SERONG })
+
+  // Kok: gabus di depan, bulu di belakang. Arah terbangnya +x.
+  const kok = gabung(grup(
+    jala(new THREE.IcosahedronGeometry(0.09, 1), '#e8502f', 0.15, 0, 0),
+    jala(new THREE.CylinderGeometry(0.075, 0.19, 0.28, 9).rotateZ(-Math.PI / 2), putih, -0.03, 0, 0),
+  ))
+  kok.rotation.order = 'YXZ'
+  const raket = [-1, 1].map((sisi) => {
+    const r = gabung(grup(
+      tabung(0.028, 0.034, 0.34, '#1d5fb4', 0, 0, 0, 6),
+      jala(new THREE.TorusGeometry(0.17, 0.024, 5, 14).rotateY(Math.PI / 2), '#1d5fb4', 0, 0.5, 0),
+      jala(new THREE.CylinderGeometry(0.16, 0.16, 0.01, 14).rotateZ(Math.PI / 2), putih, 0, 0.5, 0),
+    ))
+    r.position.set(sisi * 1.36, 0.42, 0).applyAxisAngle(ATAS, SERONG)
+    r.rotation.order = 'YXZ'
+    return r
+  })
+  return hidupkan(g, [kok, ...raket], (t) => {
+    const pukulan = t / 1.4, u = pukulan % 1, arah = Math.floor(pukulan) % 2 ? -1 : 1
+    kok.position.set(arah * (u * 2 - 1) * 1.22, 0.92 + 4 * u * (1 - u) * 0.8, 0).applyAxisAngle(ATAS, SERONG)
+    kok.rotation.set(0, SERONG, Math.atan2(4.2 * (1 - 2 * u), arah * 3.05))
+    raket.forEach((r, i) => {
+      const sisi = i ? 1 : -1
+      const jarak = Math.abs(((pukulan - i + 3) % 2) - 1) // 0 tepat saat raket ini memukul
+      r.rotation.set(0, SERONG, -sisi * (0.45 - 0.75 * Math.max(0, 1 - jarak / 0.22)))
+    })
+  })
+}
+const ATAS = new THREE.Vector3(0, 1, 0)
+
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
 // Anak di `kecuali` tetap terpisah karena bergerak sendiri.
 export function gabung(g, kecuali = []) {
@@ -457,7 +515,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 13.6
