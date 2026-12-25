@@ -2,6 +2,8 @@
 
 Portofolio 3D interaktif Ravelino Radissey: pulau melayang, tiap bangunan berisi satu karya. Dibuat dengan Three.js dan Vite. Rancangan: `docs/rancangan.md`.
 
+**[Buka webnya: ravelino-r.github.io/WebPortofolio](https://ravelino-r.github.io/WebPortofolio/)**
+
 ![Pulau di siang hari, dengan balon udara, layang-layang, dan bangunan tiap proyek](docs/gambar/siang.jpg)
 
 Malam hari lampu bangunan menyala. Klik pohon di tengah untuk menerbangkan lentera.
@@ -36,6 +38,6 @@ Semua teks, gambar, kontak, dan proyek ada di `src/data.js`.
 | `src/main.js` | Menu, panel, tampilan daftar |
 | `src/style.css` | Warna dan tata letak |
 
-## Sebelum online
+## Menerbitkan
 
-Periksa kalimat perkenalan, daftar keahlian, dan akun GitHub.
+Web terbit sendiri ke GitHub Pages setiap ada perubahan di `main` (`.github/workflows/terbitkan.yml`). Kalau `npm test` gagal, versi lama tetap online.
