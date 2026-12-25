@@ -1,0 +1,35 @@
+# WebPortofolio
+
+Portofolio 3D interaktif Ravelino Radissey: pulau melayang, tiap bangunan berisi satu karya. Dibuat dengan Three.js dan Vite. Rancangan: `docs/rancangan.md`.
+
+## Perintah
+
+Kalau Node dipasang lewat fnm, tambahkan `fnm exec --using=default` di depan, misalnya `fnm exec --using=default npm.cmd run dev`.
+
+- `npm ci`: pasang kebutuhan proyek.
+- `npm run dev`: jalankan di komputer sendiri.
+- `npm test`: periksa isi `src/data.js` (gambar, tautan, letak bangunan).
+- `npm run build`: hasil akhir di `dist`, bisa ditaruh di hosting mana pun.
+
+## Mengubah isi
+
+Semua teks, gambar, kontak, dan proyek ada di `src/data.js`.
+
+**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri. Pulau muat 9 proyek; `npm test` memberi tahu kalau penuh.
+
+**Kontak dan CV:** ubah `nilai` dan `href` di blok `kontak`. Untuk memperbarui CV, timpa `public/Ravelino_Radissey_CV.pdf`. Tautan yang belum siap bisa diberi `contoh: true` supaya tidak bisa diklik.
+
+## Berkas
+
+| File | Isi |
+| --- | --- |
+| `src/data.js` | Semua isi |
+| `src/bangunan.js` | Bentuk pulau, bangunan, pohon, mobil |
+| `src/tata-letak.js` | Pembagian 12 petak di pulau |
+| `src/dunia.js` | Kamera, cahaya, siang dan malam, isi langit, klik |
+| `src/main.js` | Menu, panel, tampilan daftar |
+| `src/style.css` | Warna dan tata letak |
+
+## Sebelum online
+
+Periksa kalimat perkenalan, daftar keahlian, dan akun GitHub.

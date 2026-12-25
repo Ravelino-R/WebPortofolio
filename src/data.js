@@ -1,0 +1,103 @@
+// Semua isi portofolio ada di sini. Ubah file ini saja untuk mengganti teks atau menambah proyek.
+// `contoh: true` berarti datanya belum asli: tampil dengan tanda "Contoh" dan tidak bisa diklik.
+
+export const profil = {
+  nama: 'Ravelino Radissey',
+  pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
+}
+
+// bangunan: 'vila', 'dapur', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
+//        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
+// hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
+export const tempat = [
+  {
+    id: 'webtravel',
+    jenis: 'proyek',
+    bangunan: 'vila',
+    sudut: -30,
+    label: 'WebTravel',
+    judul: 'WebTravel',
+    ringkas: 'Situs sewa vila dan mobil di Bali, dengan pemesanan lewat WhatsApp.',
+    uraian:
+      'Wisatawan memilih vila atau mobil, melihat perkiraan biayanya, lalu mengirim pesan WhatsApp yang sudah tersusun rapi. Pemilik usaha tidak perlu mengurus sistem pembayaran.',
+    fitur: [
+      'Simulasi biaya sewa mobil, lepas kunci atau dengan sopir',
+      'Pencarian vila menurut area, jumlah kamar, dan harga',
+      'Dua bahasa, Indonesia dan Inggris',
+      'Harga dan isi situs diubah lewat file data yang diperiksa otomatis',
+    ],
+    teknologi: ['Astro', 'JavaScript', 'TypeScript', 'CSS'],
+    catatan: 'Nama, harga, vila, dan foto di dalam situs ini masih contoh.',
+    gambar: [
+      { src: 'proyek/webtravel/beranda.jpg', alt: 'Beranda WebTravel dengan foto Gunung Batur dan pencarian vila', w: 1280, h: 780 },
+      { src: 'proyek/webtravel/hitung-mobil.jpg', alt: 'Simulasi biaya sewa mobil', w: 1280, h: 780 },
+      { src: 'proyek/webtravel/pilih-vila.jpg', alt: 'Daftar area di kiri dan foto vila di kanan', w: 1280, h: 660 },
+      { src: 'proyek/webtravel/ponsel.jpg', alt: 'Tampilan WebTravel di layar ponsel', w: 1220, h: 820 },
+    ],
+    tautan: [], // contoh: [{ label: 'Buka situs', href: 'https://...' }]
+  },
+  {
+    id: 'kitchenware',
+    jenis: 'proyek',
+    bangunan: 'dapur',
+    sudut: 30,
+    hadap: 5,
+    label: 'KitchenWare',
+    judul: 'KitchenWare',
+    ringkas: 'Halaman depan untuk usaha pembuatan dapur.',
+    uraian:
+      'Pengunjung menggeser gambar sketsa menjadi dapur jadi, lalu merencanakan dapurnya sendiri sebelum meminta penawaran harga.',
+    fitur: [
+      'Penggeser dari sketsa pensil ke dapur jadi',
+      'Perencana dapur: pilih bentuk, gaya, dan ukuran ruang',
+      'Galeri dengan filter gaya',
+      'Pemeriksaan otomatis yang menahan peluncuran selama masih ada isi contoh',
+    ],
+    teknologi: ['Astro', 'JavaScript', 'CSS', 'Python'],
+    catatan: 'Foto dapur berasal dari Unsplash dan bukan hasil kerja usaha tersebut.',
+    gambar: [
+      { src: 'proyek/kitchenware/hero.jpg', alt: 'Halaman depan KitchenWare dengan penggeser sketsa dan dapur jadi', w: 1440, h: 900 },
+      { src: 'proyek/kitchenware/planner.jpg', alt: 'Perencana dapur dengan pilihan bentuk, gaya, dan ukuran', w: 1440, h: 900 },
+      { src: 'proyek/kitchenware/gallery.jpg', alt: 'Galeri dapur dengan filter gaya', w: 1440, h: 900 },
+    ],
+    tautan: [],
+  },
+  {
+    id: 'tentang',
+    jenis: 'tentang',
+    bangunan: 'rumah',
+    sudut: 150,
+    label: 'Tentang saya',
+    judul: 'Tentang saya',
+    ringkas: 'Saya Ravelino Radissey, pembuat website.',
+    uraian:
+      'Saya mengerjakan situs dari rancangan sampai siap dipakai, mulai dari halaman usaha sampai dunia 3D seperti yang sedang Anda jelajahi.',
+    keahlian: [
+      { nama: 'Halaman web', isi: 'HTML, CSS, JavaScript, TypeScript, Astro' },
+      { nama: '3D di browser', isi: 'Three.js. Semua bangunan di pulau ini dibuat lewat kode.' },
+      { nama: 'Kerapian', isi: 'Tampilan ponsel, akses papan ketik, pengujian otomatis' },
+    ],
+    tautan: [
+      { label: 'Profil GitHub', href: 'https://github.com/Ravelino-R' },
+      { label: 'Unduh CV', nilai: 'PDF, bahasa Inggris', href: 'Ravelino_Radissey_CV.pdf' }, // filenya di public/
+    ],
+  },
+  {
+    id: 'kontak',
+    jenis: 'kontak',
+    bangunan: 'kotakpos',
+    sudut: 0,
+    label: 'Kontak',
+    judul: 'Kirim pesan',
+    ringkas: 'Butuh website, atau sedang mencari orang untuk tim Anda?',
+    uraian: 'Ceritakan apa yang ingin dibuat, untuk siapa, dan kapan dibutuhkan.',
+    tautan: [
+      { label: 'WhatsApp', nilai: '+62 812-3741-7484', href: 'https://wa.me/6281237417484' },
+      { label: 'Email', nilai: 'ravelino241@gmail.com', href: 'mailto:ravelino241@gmail.com' },
+      { label: 'GitHub', nilai: 'Ravelino-R', href: 'https://github.com/Ravelino-R' },
+    ],
+  },
+  // Lahan kosong: mengajak klien. Biarkan di urutan terakhir, letaknya bergeser sendiri saat proyek bertambah.
+  { id: 'lahan', jenis: 'pintasan', bangunan: 'lahan', label: 'Proyek Anda?', buka: 'kontak' },
+]

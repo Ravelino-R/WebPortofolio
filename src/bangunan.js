@@ -1,0 +1,446 @@
+// Semua objek 3D, dibuat dari bentuk dasar. Sisi depan bangunan menghadap +z.
+import * as THREE from 'three'
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+
+const simpanan = new Map()
+export function cat(warna) {
+  if (!simpanan.has(warna)) simpanan.set(warna, new THREE.MeshStandardMaterial({ color: warna, flatShading: true, roughness: 0.9 }))
+  return simpanan.get(warna)
+}
+
+// Bahan yang menyala saat malam. dunia.js mengatur emissiveIntensity.
+export const kaca = new THREE.MeshStandardMaterial({ color: '#9fd0dc', emissive: '#ffb347', emissiveIntensity: 0, roughness: 0.3 })
+export const lampu = new THREE.MeshStandardMaterial({ color: '#fff1cf', emissive: '#ffb347', emissiveIntensity: 0 })
+const air = new THREE.MeshStandardMaterial({ color: '#4cc0d4', roughness: 0.15 })
+
+export function jala(geo, bahan, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(geo, typeof bahan === 'string' ? cat(bahan) : bahan)
+  m.position.set(x, y, z)
+  m.castShadow = m.receiveShadow = true
+  return m
+}
+// y adalah alas benda, bukan titik tengahnya.
+const kotak = (w, h, d, b, x, y, z) => jala(new THREE.BoxGeometry(w, h, d), b, x, y + h / 2, z)
+const tabung = (r1, r2, h, b, x, y, z, n = 8) => jala(new THREE.CylinderGeometry(r1, r2, h, n), b, x, y + h / 2, z)
+const grup = (...anak) => new THREE.Group().add(...anak)
+
+function atapLimas(w, h, d, b, x, y, z) {
+  const m = jala(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4).rotateY(Math.PI / 4), b, x, y + h / 2, z)
+  m.scale.set(w, h, d)
+  return m
+}
+function atapPelana(w, h, d, b, x, y, z) {
+  const s = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, h)])
+  return jala(new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }), b, x, y, z - d / 2)
+}
+
+export function pohon(skala = 1, daun = '#4f9650') {
+  const g = grup(
+    tabung(0.07, 0.11, 0.6, '#7a5238', 0, 0, 0, 6),
+    jala(new THREE.IcosahedronGeometry(0.5, 0), daun, 0, 0.95, 0),
+    jala(new THREE.IcosahedronGeometry(0.34, 0), daun, 0.2, 1.35, 0.08),
+  )
+  g.scale.setScalar(skala)
+  return g
+}
+
+export function palem(skala = 1) {
+  const g = new THREE.Group()
+  for (let i = 0; i < 5; i++) {
+    const r = tabung(0.075 - i * 0.006, 0.09 - i * 0.006, 0.36, '#9a7350', i * i * 0.025, i * 0.34, 0, 6)
+    r.rotation.z = -i * 0.07
+    g.add(r)
+  }
+  for (let i = 0; i < 7; i++) {
+    const daun = jala(new THREE.ConeGeometry(0.15, 1.1, 4).scale(1, 1, 0.25).translate(0, 0.55, 0), i % 2 ? '#3f9a5a' : '#56ad5c')
+    daun.rotation.x = 1.75 + (i % 2) * 0.25
+    const poros = grup(daun)
+    poros.rotation.y = (i / 7) * Math.PI * 2
+    poros.position.set(0.42, 1.7, 0)
+    g.add(poros)
+  }
+  g.add(jala(new THREE.IcosahedronGeometry(0.1, 0), '#7a5238', 0.5, 1.6, 0.1))
+  g.scale.setScalar(skala)
+  return g
+}
+
+export function tiangLampu() {
+  return grup(
+    tabung(0.035, 0.05, 1.05, '#2e4850', 0, 0, 0, 6),
+    jala(new THREE.IcosahedronGeometry(0.13, 1), lampu, 0, 1.15, 0),
+  )
+}
+
+export function mobil() {
+  const g = grup(
+    kotak(0.5, 0.2, 1, '#e4483b', 0, 0.12, 0),
+    kotak(0.44, 0.2, 0.52, kaca, 0, 0.32, -0.06),
+    kotak(0.46, 0.05, 0.54, '#e4483b', 0, 0.52, -0.06),
+    kotak(0.12, 0.08, 0.03, lampu, 0.15, 0.2, 0.5),
+    kotak(0.12, 0.08, 0.03, lampu, -0.15, 0.2, 0.5),
+    kotak(0.34, 0.1, 0.16, '#8a5a3c', 0, 0.57, -0.06), // koper di atap
+  )
+  for (const x of [-0.25, 0.25]) for (const z of [-0.3, 0.3]) {
+    g.add(jala(new THREE.CylinderGeometry(0.12, 0.12, 0.08, 10).rotateZ(Math.PI / 2), '#22333a', x, 0.12, z))
+  }
+  return gabung(g)
+}
+
+export function awan() {
+  const g = grup(
+    jala(new THREE.IcosahedronGeometry(0.8, 1), '#ffffff', 0, 0, 0),
+    jala(new THREE.IcosahedronGeometry(0.55, 1), '#ffffff', 0.85, -0.12, 0.1),
+    jala(new THREE.IcosahedronGeometry(0.5, 1), '#ffffff', -0.8, -0.15, 0),
+  )
+  g.traverse((o) => { o.castShadow = o.receiveShadow = false })
+  gabung(g).scale.y = 0.65
+  return grup(g)
+}
+
+function vila() {
+  const batu = '#d9cdb8', kayu = '#8a5a3c', atap = '#d0573a'
+  const g = grup(
+    kotak(3.3, 0.16, 2.9, batu, 0, 0, 0),
+    kotak(1.7, 1.15, 1.2, '#fff6e6', -0.55, 0.16, -0.7),
+    atapLimas(2.4, 0.95, 1.95, atap, -0.55, 1.3, -0.6),
+    atapLimas(0.9, 0.5, 0.75, atap, -0.55, 1.95, -0.6),
+    kotak(0.55, 0.8, 0.04, kaca, -0.95, 0.18, -0.09),
+    kotak(0.55, 0.8, 0.04, kaca, -0.2, 0.18, -0.09),
+    kotak(0.06, 0.8, 0.06, kayu, -0.58, 0.18, -0.08),
+    // bale di samping
+    kotak(0.95, 0.22, 0.95, kayu, 1.05, 0.16, -0.8),
+    kotak(0.75, 0.1, 0.75, '#fff6e6', 1.05, 0.38, -0.8),
+    atapLimas(1.35, 0.7, 1.35, '#c79a56', 1.05, 1.2, -0.8),
+    // kolam
+    kotak(1.9, 0.06, 0.95, '#f4ead6', -0.35, 0.16, 0.8),
+    kotak(1.7, 0.03, 0.75, air, -0.35, 0.21, 0.8),
+  )
+  for (const x of [0.65, 1.45]) for (const z of [-1.2, -0.4]) g.add(kotak(0.07, 0.86, 0.07, kayu, x, 0.38, z))
+  for (const x of [-1.35, 0.25]) g.add(kotak(0.08, 1.15, 0.08, kayu, x, 0.16, 0.2))
+  for (const x of [0.95, 1.35]) {
+    const kursi = grup(kotak(0.26, 0.08, 0.6, '#fff6e6', 0, 0.12, 0), kotak(0.26, 0.3, 0.06, '#e4483b', 0, 0.16, -0.3))
+    kursi.position.set(x, 0.14, 0.85)
+    g.add(kursi)
+  }
+  const p = palem(0.95); p.position.set(-1.5, 0.1, 0.1); g.add(p)
+  return g
+}
+
+function dapur() {
+  const hijau = '#2c5d49', kayu = '#c08a55', putih = '#f7f3ea'
+  const g = grup(
+    kotak(3.2, 0.14, 2.7, '#8a5a3c', 0, 0, 0),
+    kotak(3.2, 2.1, 0.12, '#f0d9b5', 0, 0.14, -1.29),
+    kotak(0.12, 2.1, 2.58, '#f0d9b5', -1.54, 0.14, 0),
+    kotak(3.3, 0.1, 0.24, hijau, 0, 2.24, -1.29),
+    kotak(0.24, 0.1, 2.7, hijau, -1.54, 2.24, 0),
+    // lemari bawah dan meja
+    kotak(2.9, 0.62, 0.55, hijau, 0.05, 0.14, -0.95),
+    kotak(2.95, 0.07, 0.62, kayu, 0.05, 0.76, -0.94),
+    kotak(0.55, 0.62, 1.1, hijau, -1.2, 0.14, -0.15),
+    kotak(0.62, 0.07, 1.15, kayu, -1.19, 0.76, -0.15),
+    // kompor, oven, penghisap asap
+    kotak(0.7, 0.05, 0.5, '#22333a', 0.35, 0.83, -0.93),
+    kotak(0.5, 0.34, 0.03, kaca, 0.35, 0.26, -0.66),
+    kotak(0.35, 0.55, 0.3, '#b8c4c4', 0.35, 1.68, -1.08),
+    tabung(0.25, 0.42, 0.25, '#b8c4c4', 0.35, 1.44, -1.02, 4),
+    tabung(0.15, 0.13, 0.18, '#e4483b', 0.2, 0.88, -0.93, 10),
+    tabung(0.11, 0.1, 0.13, '#ffbe3d', 0.52, 0.88, -0.9, 10),
+    // jendela dan rak
+    kotak(0.85, 0.65, 0.04, putih, -0.6, 1.18, -1.22),
+    kotak(0.73, 0.53, 0.05, kaca, -0.6, 1.24, -1.21),
+    kotak(0.65, 0.06, 0.24, kayu, 1.15, 1.35, -1.1),
+    tabung(0.08, 0.06, 0.16, '#e4483b', 0.98, 1.41, -1.1),
+    tabung(0.07, 0.07, 0.22, '#5aa8b8', 1.17, 1.41, -1.1),
+    tabung(0.08, 0.06, 0.14, '#ffbe3d', 1.35, 1.41, -1.1),
+    // meja tengah
+    kotak(1.35, 0.6, 0.6, kayu, 0.45, 0.14, 0.4),
+    kotak(1.55, 0.08, 0.75, putih, 0.45, 0.74, 0.4),
+    tabung(0.18, 0.1, 0.1, '#5aa8b8', 0.65, 0.82, 0.4, 10),
+    jala(new THREE.IcosahedronGeometry(0.075, 0), '#e4483b', 0.61, 0.95, 0.4),
+    jala(new THREE.IcosahedronGeometry(0.075, 0), '#ffbe3d', 0.71, 0.95, 0.43),
+  )
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) {
+    if ((i + j) % 2) g.add(kotak(0.58, 0.015, 0.58, putih, -1.12 + i * 0.6, 0.14, -0.7 + j * 0.6))
+  }
+  for (const x of [-0.65, -0.1, 0.8, 1.25]) g.add(kotak(0.16, 0.03, 0.03, '#ffbe3d', x, 0.62, -0.66))
+  for (const x of [0.1, 0.8]) {
+    g.add(tabung(0.15, 0.15, 0.06, '#e4483b', x, 0.52, 0.98, 12), tabung(0.03, 0.05, 0.38, '#22333a', x, 0.14, 0.98))
+  }
+  // lampu gantung pada balok
+  g.add(kotak(0.08, 0.08, 2, kayu, 0.45, 2.3, -0.4))
+  g.add(tabung(0.01, 0.01, 0.5, '#22333a', 0.45, 1.8, 0.4), tabung(0.05, 0.2, 0.18, '#e4483b', 0.45, 1.65, 0.4, 12))
+  g.add(jala(new THREE.IcosahedronGeometry(0.08, 1), lampu, 0.45, 1.64, 0.4))
+  return g
+}
+
+function rumah() {
+  const g = grup(
+    kotak(2.5, 0.12, 2.2, '#d9cdb8', 0, 0, 0),
+    kotak(2, 1.5, 1.6, '#f3e3c8', 0, 0.12, -0.1),
+    atapPelana(2.5, 1.15, 2.1, '#2f6f86', 0, 1.6, -0.1),
+    kotak(0.3, 0.9, 0.3, '#b5533c', 0.65, 2, -0.5),
+    kotak(0.48, 0.95, 0.06, '#d0573a', 0.5, 0.12, 0.72),
+    kotak(0.85, 0.65, 0.05, '#ffffff', -0.4, 0.55, 0.7),
+    kotak(0.73, 0.53, 0.06, kaca, -0.4, 0.61, 0.71),
+    kotak(0.95, 0.12, 0.2, '#8a5a3c', -0.4, 0.42, 0.8),
+    jala(new THREE.CylinderGeometry(0.24, 0.24, 0.06, 14).rotateX(Math.PI / 2), kaca, 0, 2.05, 0.95),
+  )
+  for (const x of [-0.7, -0.4, -0.1]) g.add(jala(new THREE.IcosahedronGeometry(0.1, 0), '#e4483b', x, 0.6, 0.82))
+  return g
+}
+
+function kotakpos() {
+  const g = grup(
+    tabung(0.55, 0.65, 0.12, '#d9cdb8', 0, 0, 0, 9),
+    kotak(0.14, 0.85, 0.14, '#8a5a3c', 0, 0.1, 0),
+    kotak(0.6, 0.38, 0.85, '#e4483b', 0, 0.92, 0),
+    jala(new THREE.CylinderGeometry(0.3, 0.3, 0.85, 12, 1, false, 0, Math.PI).rotateX(-Math.PI / 2).rotateZ(Math.PI / 2), '#e4483b', 0, 1.3, 0),
+    kotak(0.4, 0.05, 0.03, '#22333a', 0, 1.25, 0.43),
+    kotak(0.04, 0.4, 0.05, '#ffbe3d', 0.33, 1.2, 0.1),
+    kotak(0.04, 0.16, 0.22, '#ffbe3d', 0.33, 1.5, 0.16),
+  )
+  const surat = grup(kotak(0.44, 0.3, 0.03, '#ffffff', 0, 0, 0))
+  const segel = jala(new THREE.CircleGeometry(0.05, 10), '#e4483b', 0, 0.15, 0.02)
+  surat.add(segel)
+  surat.position.y = 2
+  g.add(surat)
+  g.userData.apung = surat
+  return g
+}
+
+function lahan() {
+  const g = grup(kotak(2.6, 0.06, 2.2, '#c79a56', 0, 0, 0))
+  for (const x of [-1.2, 1.2]) for (const z of [-1, 1]) g.add(kotak(0.1, 0.4, 0.1, '#ffbe3d', x, 0, z))
+  for (const z of [-1, 1]) g.add(kotak(2.4, 0.04, 0.04, '#ffffff', 0, 0.3, z))
+  for (const x of [-1.2, 1.2]) g.add(kotak(0.04, 0.04, 2, '#ffffff', x, 0.3, 0))
+  g.add(kotak(0.08, 0.9, 0.08, '#8a5a3c', -0.4, 0, 0.3), kotak(0.08, 0.9, 0.08, '#8a5a3c', 0.4, 0, 0.3), kotak(1.2, 0.6, 0.08, '#ffffff', 0, 0.75, 0.32))
+  // tanda tambah di papan
+  g.add(kotak(0.34, 0.08, 0.03, '#d0573a', 0, 1.01, 0.38), kotak(0.08, 0.34, 0.03, '#d0573a', 0, 0.88, 0.38))
+  for (let i = 0; i < 3; i++) g.add(kotak(0.7, 0.12, 0.22, '#b5533c', 0.5, 0.06 + i * 0.12, -0.5))
+  return g
+}
+
+function toko(warna = '#5aa8b8') {
+  const g = grup(
+    kotak(2.6, 0.12, 2.2, '#d9cdb8', 0, 0, 0),
+    kotak(2.2, 1.6, 1.5, '#fff6e6', 0, 0.12, -0.2),
+    kotak(2.4, 0.16, 1.7, warna, 0, 1.72, -0.2),
+    kotak(1.5, 0.4, 0.1, warna, 0, 1.88, 0.5),
+    kotak(1.2, 0.8, 0.05, kaca, -0.35, 0.4, 0.55),
+    kotak(0.5, 1, 0.05, warna, 0.7, 0.12, 0.55),
+  )
+  for (let i = 0; i < 6; i++) {
+    const kain = kotak(0.37, 0.05, 0.6, i % 2 ? '#ffffff' : warna, -0.925 + i * 0.37, 1.32, 0.8)
+    kain.rotation.x = 0.35
+    g.add(kain)
+  }
+  return g
+}
+
+// Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
+// Anak di `kecuali` tetap terpisah karena bergerak sendiri.
+export function gabung(g, kecuali = []) {
+  for (const o of kecuali) o.removeFromParent()
+  g.updateMatrixWorld(true)
+  const balik = g.matrixWorld.clone().invert()
+  const kelompok = new Map()
+  g.traverse((o) => {
+    if (!o.isMesh) return
+    const kunci = `${o.material.uuid}${o.castShadow}`
+    if (!kelompok.has(kunci)) kelompok.set(kunci, { bahan: o.material, bayang: o.castShadow, geo: [] })
+    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()
+    kelompok.get(kunci).geo.push(geo.applyMatrix4(balik.clone().multiply(o.matrixWorld)))
+  })
+  g.clear()
+  for (const { bahan, bayang, geo } of kelompok.values()) {
+    const m = jala(mergeGeometries(geo), bahan)
+    m.castShadow = bayang
+    g.add(m)
+  }
+  if (kecuali.length) g.add(...kecuali)
+  return g
+}
+
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko }
+
+// Jarak tepi pulau dari pusat pada sudut tertentu (radian).
+const JARI = 13.6
+export const tepi = (a) => JARI + 0.45 * Math.sin(3 * a + 1) + 0.3 * Math.sin(5 * a)
+export const letak = (derajat, r) => {
+  const a = THREE.MathUtils.degToRad(derajat)
+  return new THREE.Vector3(Math.sin(a) * r, 0, Math.cos(a) * r)
+}
+
+function lapisan(profil, warna, kasar) {
+  const geo = new THREE.LatheGeometry(profil.map(([r, y]) => new THREE.Vector2(r, y)), 48)
+  const p = geo.attributes.position
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), y = p.getY(i)
+    const a = Math.atan2(x, z)
+    const g = kasar * (Math.sin(a * 9 + y * 3) + Math.sin(a * 14 - y * 5)) * 0.5
+    const k = (tepi(a) / JARI) * (1 + g)
+    p.setXYZ(i, x * k, y + g * 1.5, z * k)
+  }
+  geo.computeVertexNormals()
+  return jala(geo, warna)
+}
+
+export function pulau() {
+  const g = grup(
+    lapisan([[13.35, -0.8], [13.6, -0.45], [13.5, -0.08], [13.3, 0], [0, 0]], '#7dbb5e', 0),
+    lapisan([[0, -10.5], [1.2, -9.2], [3.4, -7.1], [6.6, -5], [9.9, -2.9], [12.5, -1.4], [13, -0.5]], '#8a6650', 0.09),
+  )
+  const datar = (geo, warna, y) => {
+    const m = jala(geo.rotateX(-Math.PI / 2), warna, 0, y, 0)
+    m.castShadow = false
+    return m
+  }
+  g.add(datar(new THREE.RingGeometry(6.35, 7.65, 72), '#e6d2a6', 0.025))
+  // bukit sawah berundak di tengah
+  const undak = [[5.3, '#8fc65f'], [4.3, '#a8cf5c'], [3.3, '#8fc65f'], [2.3, '#6fae5a']]
+  undak.forEach(([jari, hijau], i) => {
+    const y = i * 0.32
+    g.add(tabung(jari, jari + 0.12, 0.32, '#a57c52', 0, y, 0, 18))
+    g.add(tabung(jari - 0.08, jari - 0.08, 0.05, i === 1 ? air : hijau, 0, y + 0.31, 0, 18))
+    const n = Math.round(jari * 9)
+    if (i < 3) for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2
+      g.add(jala(new THREE.ConeGeometry(0.07, 0.24, 4), k % 3 ? '#5c9e46' : '#d9c24f', Math.sin(a) * (jari - 0.5), y + 0.46, Math.cos(a) * (jari - 0.5)))
+    }
+  })
+  // pohon kamboja besar di puncak bukit
+  const besar = grup(tabung(0.22, 0.4, 1.5, '#8d6a50', 0, 0, 0, 7))
+  for (const [x, y, z, r] of [[0, 2.5, 0, 1.05], [0.9, 2.05, 0.3, 0.75], [-0.85, 2.1, 0.35, 0.8], [0.1, 2.05, -0.9, 0.75], [0.1, 3.2, 0.1, 0.65]]) {
+    besar.add(jala(new THREE.IcosahedronGeometry(r, 1), '#4f9650', x, y, z))
+  }
+  for (let i = 0; i < 26; i++) {
+    const a = i * 2.4, t = 1.75 + (i % 9) * 0.2, r = 1.55 - Math.abs(t - 2.3) * 0.65
+    besar.add(jala(new THREE.IcosahedronGeometry(0.11, 0), i % 3 ? '#fff6e6' : '#ff9d8a', Math.sin(a) * r, t, Math.cos(a) * r))
+  }
+  besar.userData.id = 'pohon'
+  besar.position.y = 1.28
+  besar.scale.setScalar(1.15)
+  g.add(besar)
+  gabung(besar)
+  return gabung(g, [besar])
+}
+
+// Kolam dengan air terjun yang jatuh dari tepi pulau.
+export function airTerjun(derajat) {
+  const g = new THREE.Group()
+  const a = THREE.MathUtils.degToRad(derajat)
+  const r = tepi(a)
+  const kolam = jala(new THREE.CircleGeometry(1.7, 16).rotateX(-Math.PI / 2), air, 0, 0.04, r - 3)
+  const pinggir = jala(new THREE.CircleGeometry(1.95, 16).rotateX(-Math.PI / 2), '#e6d2a6', 0, 0.02, r - 3)
+  const aliran = jala(new THREE.PlaneGeometry(1.2, 1.9).rotateX(-Math.PI / 2), air, 0, 0.035, r - 0.8)
+  const k = document.createElement('canvas')
+  k.width = 64; k.height = 128
+  const c = k.getContext('2d')
+  c.fillStyle = '#6fd0e0'; c.fillRect(0, 0, 64, 128)
+  c.fillStyle = '#e8fbff'
+  for (let i = 0; i < 16; i++) c.fillRect((i * 23) % 62, (i * 37) % 100, 3, 28)
+  const tekstur = new THREE.CanvasTexture(k)
+  tekstur.wrapS = tekstur.wrapT = THREE.RepeatWrapping
+  tekstur.colorSpace = THREE.SRGBColorSpace
+  const jatuh = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.2, 9, 1, 10),
+    new THREE.MeshStandardMaterial({ map: tekstur, transparent: true, vertexColors: true, side: THREE.DoubleSide, roughness: 0.4 }),
+  )
+  const p = jatuh.geometry.attributes.position
+  const pudar = new Float32Array(p.count * 4).fill(1)
+  for (let i = 0; i < p.count; i++) {
+    const turun = (4.5 - p.getY(i)) / 9
+    p.setZ(i, Math.sqrt(turun) * 0.9)
+    pudar[i * 4 + 3] = 0.92 * (1 - turun ** 2) // memudar menjadi kabut di bawah
+  }
+  jatuh.geometry.setAttribute('color', new THREE.BufferAttribute(pudar, 4))
+  jatuh.geometry.computeVertexNormals()
+  jatuh.position.set(0, -4.46, r + 0.12)
+  g.add(pinggir, kolam, aliran, jatuh)
+  for (const [x, z, s] of [[-1.75, r - 3.5, 0.34], [1.8, r - 2.8, 0.42], [-0.9, r - 0.8, 0.3], [0.9, r - 0.9, 0.36], [-1.4, r - 1.8, 0.24]]) {
+    g.add(jala(new THREE.IcosahedronGeometry(s, 0), '#9aa7a5', x, 0.08, z))
+  }
+  g.rotation.y = a
+  g.userData.tekstur = tekstur
+  return g
+}
+
+// ---- Isi langit ----
+const tanpaBayang = (g) => { g.traverse((o) => { o.castShadow = o.receiveShadow = false }); return g }
+
+export function balon(warna1, warna2) {
+  const g = new THREE.Group()
+  const n = 10
+  for (let i = 0; i < n; i++) {
+    g.add(jala(new THREE.SphereGeometry(1, 1, 9, (i / n) * Math.PI * 2, (Math.PI * 2) / n, 0, 2.35).scale(1, 1.08, 1), i % 2 ? warna1 : warna2, 0, 0, 0))
+  }
+  g.add(tabung(0.72, 0.3, 0.55, warna1, 0, -1.3, 0, 10))
+  g.add(jala(new THREE.ConeGeometry(0.1, 0.24, 6), lampu, 0, -1.42, 0))
+  g.add(kotak(0.42, 0.32, 0.42, '#9a6a42', 0, -2.05, 0), kotak(0.48, 0.06, 0.48, '#6f4a2e', 0, -1.75, 0))
+  for (const x of [-0.19, 0.19]) for (const z of [-0.19, 0.19]) g.add(kotak(0.02, 0.5, 0.02, '#6f4a2e', x, -1.75, z))
+  return gabung(tanpaBayang(g))
+}
+
+function gapura() {
+  const g = new THREE.Group()
+  for (const s of [-1, 1]) {
+    for (const [w, h, y] of [[0.5, 0.45, 0], [0.4, 0.4, 0.45], [0.28, 0.35, 0.85], [0.15, 0.3, 1.2]]) {
+      g.add(kotak(w, h, 0.4 - y * 0.12, y ? '#c9764f' : '#a9a39a', s * (0.22 + w / 2), y, 0))
+    }
+  }
+  return g
+}
+
+export function pulauKecil(jenis) {
+  const g = grup(
+    tabung(1.6, 1.5, 0.3, '#7dbb5e', 0, -0.3, 0, 11),
+    jala(new THREE.ConeGeometry(1.45, 2.1, 9).rotateX(Math.PI), '#8a6650', 0, -1.33, 0),
+  )
+  const taruh = (o, x, z) => { o.position.set(x, 0, z); g.add(o) }
+  if (jenis === 'gapura') {
+    taruh(gapura(), 0, 0)
+    taruh(pohon(0.8), -1.05, -0.4)
+    taruh(pohon(0.6, '#649f45'), 1.1, -0.3)
+  } else if (jenis === 'palem') {
+    taruh(palem(1), -0.4, 0.1)
+    taruh(palem(0.7), 0.6, -0.4)
+    g.add(kotak(0.7, 0.35, 0.5, '#fff6e6', 0.5, 0, 0.6), atapPelana(0.9, 0.4, 0.7, '#d0573a', 0.5, 0.35, 0.6))
+  } else {
+    taruh(pohon(1.2), 0, 0)
+    taruh(pohon(0.8, '#649f45'), 0.8, 0.4)
+    taruh(pohon(0.7), -0.8, 0.3)
+  }
+  return gabung(tanpaBayang(g))
+}
+
+export function burung() {
+  const g = grup(jala(new THREE.ConeGeometry(0.07, 0.42, 5).rotateX(Math.PI / 2), '#ffffff', 0, 0, 0))
+  g.userData.sayap = [-1, 1].map((s) => {
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.12, 0, 0, -0.1, s * 0.6, 0, -0.12], 3))
+    geo.computeVertexNormals()
+    const m = new THREE.Mesh(geo, bahanSayap)
+    g.add(m)
+    return m
+  })
+  return tanpaBayang(g)
+}
+const bahanSayap = new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide })
+
+// Layang-layang dengan ekor pita. Titik ekor digerakkan di dunia.js.
+export function layangan(warna1, warna2) {
+  const bidang = (titik, warna) => {
+    const geo = new THREE.BufferGeometry()
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(titik.flat(), 3))
+    geo.computeVertexNormals()
+    return new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: warna, side: THREE.DoubleSide }))
+  }
+  const A = [0, 0.9, 0], B = [0.7, 0.2, -0.12], C = [0, -0.9, 0], D = [-0.7, 0.2, -0.12], O = [0, 0.2, 0.08]
+  const g = grup(bidang([A, O, B], warna1), bidang([B, O, C], warna2), bidang([C, O, D], warna1), bidang([D, O, A], warna2))
+  const ekor = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 3.2, 1, 16).translate(0, -2.5, 0), new THREE.MeshStandardMaterial({ color: warna2, side: THREE.DoubleSide }))
+  ekor.frustumCulled = false
+  g.add(ekor)
+  g.userData.ekor = ekor
+  return g
+}

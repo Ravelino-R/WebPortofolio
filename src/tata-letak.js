@@ -1,0 +1,18 @@
+// Pulau punya 12 petak, tiap 30 derajat. Petak di 90 derajat dipakai air terjun.
+export const AIR_TERJUN = 90
+export const JARAK_MIN = 28
+const URUTAN = [-30, 30, -60, 60, -90, 120, -120, 150, -150, 180, 0]
+
+export const selisih = (a, b) => Math.abs(((((a - b + 180) % 360) + 360) % 360) - 180)
+
+// Tempat tanpa `sudut` mendapat petak kosong berikutnya, dari yang paling terlihat.
+export function tataLetak(tempat) {
+  const terpakai = tempat.filter((t) => t.sudut !== undefined).map((t) => t.sudut)
+  const kosong = URUTAN.filter((s) => terpakai.every((u) => selisih(s, u) >= JARAK_MIN))
+  return tempat.flatMap((t) => {
+    if (t.sudut !== undefined) return [t]
+    if (kosong.length) return [{ ...t, sudut: kosong.shift() }]
+    if (t.jenis === 'pintasan') return [] // lahan kosong mengalah kalau pulau penuh
+    throw new Error(`Pulau penuh, tidak ada petak untuk "${t.id}"`)
+  })
+}

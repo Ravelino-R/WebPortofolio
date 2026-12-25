@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ravelino Radissey, pembuat website</title>
+  <meta name="description" content="Portofolio 3D interaktif Ravelino Radissey. Jelajahi pulau kecil berisi website buatannya.">
+  <meta name="theme-color" content="#6fbcd6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 15h26l-9 13h-7z' fill='%23805a45'/%3E%3Cpath d='M2 12h28v5H2z' fill='%236fae5a'/%3E%3Cpath d='M9 12V7l7-5 7 5v5z' fill='%23d0573a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="atas">
+    <a class="nama" href="#">Ravelino Radissey</a>
+    <nav aria-label="Menu utama">
+      <a href="#webtravel" data-karya>Karya</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="alat">
+      <button type="button" id="tombol-malam" aria-pressed="false">Malam</button>
+      <button type="button" id="tombol-daftar" aria-pressed="false">Daftar</button>
+    </div>
+  </header>
+
+  <div id="dunia">
+    <div class="langit" aria-hidden="true"><i class="matahari"></i><i class="bulan"></i><i class="jatuh"></i></div>
+    <canvas id="kanvas" aria-hidden="true"></canvas>
+    <div id="label" role="group" aria-label="Tempat di pulau"></div>
+    <section class="pembuka">
+      <h1></h1>
+      <p></p>
+      <div class="aksi">
+        <a class="utama" href="#webtravel" data-karya>Lihat karya</a>
+        <a class="kedua" href="#kontak">Hubungi saya</a>
+      </div>
+      <p class="petunjuk">Geser untuk memutar pulau, pilih bangunan untuk masuk.</p>
+    </section>
+  </div>
+
+  <aside id="panel" aria-labelledby="judul-panel" tabindex="-1" hidden>
+    <button type="button" id="tutup">Tutup</button>
+    <div id="isi-panel"></div>
+    <div class="pindah">
+      <a id="sebelum" href="#"></a>
+      <a id="sesudah" href="#"></a>
+    </div>
+  </aside>
+
+  <main id="daftar" hidden></main>
+  <noscript><p style="padding:7rem 1.5rem">Halaman ini membutuhkan JavaScript. Karya saya: WebTravel (sewa vila dan mobil di Bali) dan KitchenWare (usaha dapur). <a href="https://github.com/Ravelino-R">Profil GitHub</a></p></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
