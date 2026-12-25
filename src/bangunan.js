@@ -238,6 +238,60 @@ function toko(warna = '#5aa8b8') {
   return g
 }
 
+// Mesin top up seukuran rumah: layar, celah kaset, tombol nominal, struk, dan rak kaset di samping.
+function mesin() {
+  const ungu = '#8246ee', tua = '#5a27b4', kuning = '#ffc629', layar = '#24104f', putih = '#ffffff'
+  const g = grup(
+    kotak(3.3, 0.14, 2.5, '#d2c1ff', 0, 0, 0),
+    // badan mesin
+    kotak(2, 0.2, 1.4, tua, -0.55, 0.14, -0.35),
+    kotak(1.9, 2.2, 1.2, ungu, -0.55, 0.34, -0.4),
+    kotak(2.05, 0.14, 1.35, tua, -0.55, 2.54, -0.4),
+    // layar dengan diamond
+    kotak(1.6, 0.95, 0.06, layar, -0.55, 1.45, 0.21),
+    jala(new THREE.OctahedronGeometry(0.27, 0).scale(1, 1.15, 0.35), kaca, -0.95, 1.94, 0.26),
+    kotak(0.6, 0.1, 0.04, lampu, -0.2, 2.02, 0.24),
+    kotak(0.42, 0.08, 0.04, lampu, -0.29, 1.82, 0.24),
+    // meja tombol
+    kotak(1.9, 0.5, 0.5, ungu, -0.55, 0.34, 0.42),
+    kotak(1.9, 0.08, 0.55, tua, -0.55, 0.84, 0.44),
+    // celah struk dan kertasnya
+    kotak(0.62, 0.1, 0.04, layar, -0.05, 0.7, 0.67),
+    kotak(0.5, 0.52, 0.03, putih, -0.05, 0.22, 0.7),
+    // celah kaset di atap
+    kotak(0.95, 0.06, 0.34, layar, -0.55, 2.68, -0.4),
+    // rak kaset
+    kotak(0.1, 1.75, 0.8, '#6843b8', 0.62, 0.14, -0.5),
+    kotak(0.1, 1.75, 0.8, '#6843b8', 1.54, 0.14, -0.5),
+    kotak(1, 0.08, 0.8, '#8d66e3', 1.08, 0.3, -0.5),
+    kotak(1, 0.08, 0.8, '#8d66e3', 1.08, 1.05, -0.5),
+  )
+  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) g.add(kotak(0.3, 0.1, 0.16, kuning, -1.15 + i * 0.6, 0.92, 0.32 + j * 0.24))
+  for (let i = 0; i < 3; i++) g.add(kotak(0.36, 0.04, 0.02, '#9177c6', -0.05, 0.3 + i * 0.12, 0.72))
+  const kaset = (warna, k = 1) => {
+    const o = grup(kotak(0.5, 0.6, 0.14, warna, 0, 0, 0), kotak(0.36, 0.34, 0.03, putih, 0, 0.12, 0.08), kotak(0.3, 0.05, 0.03, layar, 0, 0.51, 0.07))
+    o.scale.setScalar(k)
+    return o
+  }
+  const warnaRak = ['#2f73d8', '#f58220', '#1f9d8f', '#e0485a']
+  warnaRak.forEach((w, i) => {
+    const o = kaset(w, 0.8)
+    o.position.set(0.86 + (i % 2) * 0.44, i < 2 ? 1.13 : 0.38, -0.35)
+    g.add(o)
+  })
+  // koin
+  for (let i = 0; i < 4; i++) g.add(tabung(0.17, 0.17, 0.06, kuning, 1.05 + (i % 2) * 0.03, 0.14 + i * 0.07, 0.6, 12))
+  g.add(tabung(0.17, 0.17, 0.06, kuning, 1.42, 0.14, 0.75, 12))
+  // Kaset yang melayang di atas celahnya. dunia.js menggerakkan grup ini di sekitar y = 2.
+  const besar = kaset('#ff5f8f', 1.25)
+  besar.position.y = 0.85
+  const apung = grup(besar)
+  apung.position.set(-0.55, 2, -0.4)
+  g.add(apung)
+  g.userData.apung = apung
+  return g
+}
+
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
 // Anak di `kecuali` tetap terpisah karena bergerak sendiri.
 export function gabung(g, kecuali = []) {
@@ -262,7 +316,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 13.6

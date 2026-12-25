@@ -4,14 +4,14 @@ Disetujui 2026-12-25.
 
 **Tujuan.** Portofolio Ravelino Radissey untuk tiga pengunjung: calon klien (cepat menghubungi), perekrut (cepat melihat keahlian dan kode), dan siapa pun yang ingin melihat karyanya (dunia 3D yang asyik dijelajahi).
 
-**Bentuk.** Pulau melayang yang bisa diputar. Vila = WebTravel, dapur = KitchenWare, rumah = Tentang saya, kotak pos = Kontak. Klik bangunan: kamera mendekat dan panel terbuka. Ada mode siang dan malam.
+**Bentuk.** Pulau melayang yang bisa diputar. Vila = WebTravel, dapur = KitchenWare, mesin mainan = TopUpShop, rumah = Tentang saya, kotak pos = Kontak. Klik bangunan: kamera mendekat dan panel terbuka. Ada mode siang dan malam.
 
 **Aturan.**
 - Semua isi bisa dicapai lewat menu biasa dan papan ketik, tanpa menyentuh 3D.
 - Ada tampilan daftar. Tampilan ini otomatis dipakai kalau WebGL tidak tersedia.
 - Pengaturan "kurangi gerakan" di perangkat dihormati.
 - Isi hanya diubah di `src/data.js`. Data contoh diberi tanda sampai diganti.
-- Tidak mengaku-aku: kedua proyek ditulis sebagai situs dengan data contoh, bukan hasil kerja untuk klien.
+- Tidak mengaku-aku: semua proyek ditulis sebagai situs dengan data contoh, bukan hasil kerja untuk klien.
 
 **Pilihan pendekatan.**
 1. Three.js dengan objek dari kode (dipilih): ringan, tanpa lisensi model, mudah diubah.

@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -62,6 +62,32 @@ export const tempat = [
       { src: 'proyek/kitchenware/gallery.jpg', alt: 'Galeri dapur dengan filter gaya', w: 1440, h: 900 },
     ],
     tautan: [],
+  },
+  {
+    id: 'topupshop',
+    jenis: 'proyek',
+    bangunan: 'mesin',
+    sudut: -60,
+    hadap: -40,
+    label: 'TopUpShop',
+    judul: 'TopUpShop',
+    ringkas: 'Demo web top up game yang bekerja seperti mesin mainan.',
+    uraian:
+      'Pembeli memilih kaset game di rak, mengisi akun, lalu menekan nominal. Struknya tercetak langsung di samping mesin, lengkap dengan biaya dan potongan promo.',
+    fitur: [
+      'Rak kaset yang berputar tanpa ujung, dengan pencarian dan filter',
+      'Struk yang menghitung ulang setiap kali pilihan berubah',
+      'Kode promo harian dengan hitung mundur sampai tengah malam',
+      'Daftar, masuk, dan riwayat transaksi untuk tiap akun',
+    ],
+    teknologi: ['Astro', 'TypeScript', 'JavaScript', 'CSS'],
+    catatan: 'Pembayaran dan harganya simulasi, dan akunnya hanya tersimpan di browser. Ikon game milik penerbitnya masing-masing; TopUpShop tidak berafiliasi dengan mereka.',
+    gambar: [
+      { src: 'proyek/topupshop/beranda.jpg', alt: 'Beranda TopUpShop dengan rak kaset game dan layar mesin', w: 1440, h: 900 },
+      { src: 'proyek/topupshop/mesin.jpg', alt: 'Mesin top up dengan isian akun, tombol nominal, dan struk', w: 1440, h: 900 },
+      { src: 'proyek/topupshop/lunas.jpg', alt: 'Struk lunas setelah pembayaran simulasi', w: 1440, h: 900 },
+    ],
+    tautan: [{ label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/TopUpShop' }],
   },
   {
     id: 'tentang',
