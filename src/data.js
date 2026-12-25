@@ -90,13 +90,13 @@ export const tempat = [
     tautan: [{ label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/TopUpShop' }],
   },
   {
-    id: 'mytube',
+    id: 'mytv',
     jenis: 'proyek',
     bangunan: 'bioskop',
     sudut: 60,
     hadap: 20,
-    label: 'MyTube',
-    judul: 'MyTube',
+    label: 'MyTV',
+    judul: 'MyTV',
     ringkas: 'Situs berbagi video dengan bab, catatan, dan playlist.',
     uraian:
       'Penonton bisa mencatat momen penting tepat di detiknya, lalu kembali ke sana dengan sekali klik. Dua belas video bawaannya bukan rekaman, melainkan animasi yang digambar langsung oleh kode.',
@@ -109,11 +109,11 @@ export const tempat = [
     teknologi: ['HTML', 'CSS', 'JavaScript', 'Canvas', 'IndexedDB'],
     catatan: 'Ini demo tanpa server: akun, unggahan, dan catatan hanya tersimpan di browser. Kanal dan jumlah tontonannya contoh.',
     gambar: [
-      { src: 'proyek/mytube/beranda.jpg', alt: 'Beranda MyTube dengan video pilihan dan kategori', w: 1440, h: 900 },
-      { src: 'proyek/mytube/nonton.jpg', alt: 'Halaman menonton dengan pemutar, bab, dan catatan', w: 1440, h: 900 },
-      { src: 'proyek/mytube/playlist.jpg', alt: 'Playlist MyTube dalam mode gelap', w: 1440, h: 900 },
+      { src: 'proyek/mytv/beranda.jpg', alt: 'Beranda MyTV dengan video pilihan dan kategori', w: 1440, h: 900 },
+      { src: 'proyek/mytv/nonton.jpg', alt: 'Halaman menonton dengan pemutar, bab, dan catatan', w: 1440, h: 900 },
+      { src: 'proyek/mytv/playlist.jpg', alt: 'Playlist MyTV dalam mode gelap', w: 1440, h: 900 },
     ],
-    tautan: [], // repo masih privat
+    tautan: [{ label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/MyTV' }],
   },
   {
     id: 'tentang',
