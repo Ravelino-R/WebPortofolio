@@ -97,6 +97,14 @@ export function awan() {
   return grup(g)
 }
 
+// Bagian yang bergerak: `bagian` tidak ikut digabung, `jalan(t)` dipanggil tiap bingkai dengan waktu dalam detik.
+function hidupkan(g, bagian, jalan) {
+  g.add(...bagian)
+  g.userData.bagian = bagian
+  g.userData.gerak = jalan
+  return g
+}
+
 function vila() {
   const batu = '#d9cdb8', kayu = '#8a5a3c', atap = '#d0573a'
   const g = grup(
@@ -122,8 +130,29 @@ function vila() {
     kursi.position.set(x, 0.14, 0.85)
     g.add(kursi)
   }
-  const p = palem(0.95); p.position.set(-1.5, 0.1, 0.1); g.add(p)
-  return g
+  const p = palem(0.95); p.position.set(-1.5, 0.1, 0.1); gabung(p)
+  // pelampung hanyut di kolam, dengan riak di sekelilingnya
+  const pelampung = new THREE.Group()
+  for (let i = 0; i < 8; i++) pelampung.add(jala(new THREE.TorusGeometry(0.13, 0.05, 6, 3, Math.PI / 4).rotateX(Math.PI / 2).rotateY((i * Math.PI) / 4), i % 2 ? '#ffffff' : '#e4483b'))
+  gabung(pelampung)
+  const riak = [0, 0.5].map(() => {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.17, 0.19, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, depthWrite: false }))
+    m.position.y = 0.25
+    return m
+  })
+  return hidupkan(g, [p, pelampung, ...riak], (t) => {
+    p.rotation.z = Math.sin(t * 1.1) * 0.05
+    p.rotation.x = Math.sin(t * 0.8 + 1) * 0.03
+    const x = -0.35 + Math.sin(t * 0.35) * 0.52, z = 0.8 + Math.sin(t * 0.55) * 0.08
+    pelampung.position.set(x, 0.265 + Math.sin(t * 2) * 0.012, z)
+    pelampung.rotation.set(Math.sin(t * 1.7) * 0.08, t * 0.4, 0)
+    riak.forEach((m, i) => {
+      const u = (t * 0.45 + i * 0.5) % 1
+      m.position.x = x; m.position.z = z
+      m.scale.setScalar(1 + u * 0.5)
+      m.material.opacity = 0.7 * (1 - u)
+    })
+  })
 }
 
 function dapur() {
@@ -167,11 +196,32 @@ function dapur() {
   for (const x of [0.1, 0.8]) {
     g.add(tabung(0.15, 0.15, 0.06, '#e4483b', x, 0.52, 0.98, 12), tabung(0.03, 0.05, 0.38, '#22333a', x, 0.14, 0.98))
   }
-  // lampu gantung pada balok
-  g.add(kotak(0.08, 0.08, 2, kayu, 0.45, 2.3, -0.4))
-  g.add(tabung(0.01, 0.01, 0.5, '#22333a', 0.45, 1.8, 0.4), tabung(0.05, 0.2, 0.18, '#e4483b', 0.45, 1.65, 0.4, 12))
-  g.add(jala(new THREE.IcosahedronGeometry(0.08, 1), lampu, 0.45, 1.64, 0.4))
-  return g
+  // lampu gantung pada balok, porosnya di balok supaya bisa berayun
+  g.add(kotak(0.08, 0.08, 2, kayu, 1.05, 2.3, -0.4))
+  const gantung = grup(
+    tabung(0.01, 0.01, 0.5, '#22333a', 0, -0.5, 0), tabung(0.05, 0.2, 0.18, '#e4483b', 0, -0.65, 0, 12),
+    jala(new THREE.IcosahedronGeometry(0.08, 1), lampu, 0, -0.66, 0),
+  )
+  gantung.position.set(1.05, 2.3, 0.4)
+  gabung(gantung)
+  // tutup panci yang bergetar dan uapnya
+  const tutup = gabung(grup(tabung(0.16, 0.16, 0.03, '#b8c4c4', 0, 0, 0, 10), tabung(0.035, 0.035, 0.05, '#22333a', 0, 0.03, 0, 6)))
+  const uap = Array.from({ length: 5 }, () => {
+    const m = jala(new THREE.IcosahedronGeometry(0.09, 1), '#ffffff')
+    m.castShadow = m.receiveShadow = false
+    return m
+  })
+  return hidupkan(g, [gantung, tutup, ...uap], (t) => {
+    gantung.rotation.set(Math.sin(t * 1.3) * 0.05, 0, Math.sin(t * 1.6) * 0.13)
+    const getar = Math.max(0, Math.sin(t * 1.4)) // mendidih sebentar, lalu tenang
+    tutup.position.set(0.2, 1.065 + Math.abs(Math.sin(t * 17)) * 0.035 * getar, -0.93)
+    tutup.rotation.z = Math.sin(t * 17) * 0.09 * getar
+    uap.forEach((m, i) => {
+      const u = (t * 0.4 + i / uap.length) % 1
+      m.position.set(0.2 + Math.sin(u * 5 + i * 2) * 0.05 - u * 0.12, 1.1 + u * 0.75, -0.8 + u * 0.3)
+      m.scale.setScalar(Math.max(0.001, Math.sin(u * Math.PI)))
+    })
+  })
 }
 
 function rumah() {
@@ -249,7 +299,6 @@ function mesin() {
     kotak(2.05, 0.14, 1.35, tua, -0.55, 2.54, -0.4),
     // layar dengan diamond
     kotak(1.6, 0.95, 0.06, layar, -0.55, 1.45, 0.21),
-    jala(new THREE.OctahedronGeometry(0.27, 0).scale(1, 1.15, 0.35), kaca, -0.95, 1.94, 0.26),
     kotak(0.6, 0.1, 0.04, lampu, -0.2, 2.02, 0.24),
     kotak(0.42, 0.08, 0.04, lampu, -0.29, 1.82, 0.24),
     // meja tombol
@@ -257,7 +306,6 @@ function mesin() {
     kotak(1.9, 0.08, 0.55, tua, -0.55, 0.84, 0.44),
     // celah struk dan kertasnya
     kotak(0.62, 0.1, 0.04, layar, -0.05, 0.7, 0.67),
-    kotak(0.5, 0.52, 0.03, putih, -0.05, 0.22, 0.7),
     // celah kaset di atap
     kotak(0.95, 0.06, 0.34, layar, -0.55, 2.68, -0.4),
     // rak kaset
@@ -266,8 +314,12 @@ function mesin() {
     kotak(1, 0.08, 0.8, '#8d66e3', 1.08, 0.3, -0.5),
     kotak(1, 0.08, 0.8, '#8d66e3', 1.08, 1.05, -0.5),
   )
-  for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) g.add(kotak(0.3, 0.1, 0.16, kuning, -1.15 + i * 0.6, 0.92, 0.32 + j * 0.24))
-  for (let i = 0; i < 3; i++) g.add(kotak(0.36, 0.04, 0.02, '#9177c6', -0.05, 0.3 + i * 0.12, 0.72))
+  const berlian = jala(new THREE.OctahedronGeometry(0.27, 0).scale(1, 1.15, 0.45), kaca, -0.95, 1.94, 0.44)
+  const tombol = [0, 1, 2, 3, 4, 5].map((i) => kotak(0.3, 0.1, 0.16, kuning, -1.15 + (i % 3) * 0.6, 0.92, i < 3 ? 0.32 : 0.56))
+  // struk memanjang dari celahnya, jadi porosnya di tepi atas kertas
+  const struk = grup(kotak(0.5, 0.52, 0.03, putih, 0, -0.52, 0), ...[0, 1, 2].map((i) => kotak(0.36, 0.04, 0.02, '#9177c6', 0, -0.44 + i * 0.12, 0.02)))
+  struk.position.set(-0.05, 0.74, 0.7)
+  gabung(struk)
   const kaset = (warna, k = 1) => {
     const o = grup(kotak(0.5, 0.6, 0.14, warna, 0, 0, 0), kotak(0.36, 0.34, 0.03, putih, 0, 0.12, 0.08), kotak(0.3, 0.05, 0.03, layar, 0, 0.51, 0.07))
     o.scale.setScalar(k)
@@ -280,7 +332,8 @@ function mesin() {
     g.add(o)
   })
   // koin
-  for (let i = 0; i < 4; i++) g.add(tabung(0.17, 0.17, 0.06, kuning, 1.05 + (i % 2) * 0.03, 0.14 + i * 0.07, 0.6, 12))
+  for (let i = 0; i < 3; i++) g.add(tabung(0.17, 0.17, 0.06, kuning, 1.05 + (i % 2) * 0.03, 0.14 + i * 0.07, 0.6, 12))
+  const koin = jala(new THREE.CylinderGeometry(0.17, 0.17, 0.06, 12), kuning, 1.08, 0.38, 0.6)
   g.add(tabung(0.17, 0.17, 0.06, kuning, 1.42, 0.14, 0.75, 12))
   // Kaset yang melayang di atas celahnya. dunia.js menggerakkan grup ini di sekitar y = 2.
   const besar = kaset('#ff5f8f', 1.25)
@@ -289,7 +342,17 @@ function mesin() {
   apung.position.set(-0.55, 2, -0.4)
   g.add(apung)
   g.userData.apung = apung
-  return g
+  return hidupkan(g, [berlian, ...tombol, struk, koin], (t) => {
+    berlian.rotation.y = t * 1.2
+    const urut = [0, 4, 2, 3, 1, 5][Math.floor(t * 1.5) % 6], tekan = Math.sin(((t * 1.5) % 1) * Math.PI)
+    tombol.forEach((b, i) => { b.position.y = 0.97 - (i === urut ? tekan * 0.07 : 0) })
+    // mencetak tersendat seperti printer struk, diam sebentar, lalu disobek
+    const u = t % 6
+    struk.scale.y = u < 3.5 ? 0.12 + (0.88 * Math.floor((u / 3.5) * 9)) / 9 : u < 5.7 ? 1 : 1 - ((u - 5.7) / 0.3) * 0.88
+    const l = Math.min(1, (t % 3.2) / 0.9)
+    koin.position.y = 0.38 + Math.sin(l * Math.PI) * 0.75
+    koin.rotation.x = l * Math.PI * 4
+  })
 }
 
 // Bioskop terbuka: layar besar di belakang, bangku penonton dan proyektor di depan.
@@ -302,16 +365,12 @@ function bioskop() {
     kotak(2.9, 1.9, 0.14, ungu, 0, 0.5, -1),
     kotak(2.6, 1.5, 0.04, '#ffb27a', 0, 0.75, -0.92),
     kotak(2.6, 0.55, 0.045, '#ff8f7d', 0, 0.75, -0.92),
-    jala(new THREE.CircleGeometry(0.36, 20), lampu, 0.35, 1.45, -0.893),
     // garis waktu di bawah layar, dengan tanda bab
     kotak(2.6, 0.08, 0.04, tua, 0, 0.58, -0.92),
-    kotak(1.5, 0.08, 0.05, lampu, -0.55, 0.58, -0.92),
     // proyektor
     kotak(0.05, 0.5, 0.05, '#22333a', 1.2, 0.14, 0.95),
     kotak(0.34, 0.26, 0.46, '#4a3a6e', 1.2, 0.62, 0.95),
     jala(new THREE.CylinderGeometry(0.08, 0.1, 0.12, 10).rotateX(Math.PI / 2), kaca, 1.2, 0.75, 0.67),
-    jala(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 14).rotateZ(Math.PI / 2), muda, 1.2, 1.02, 0.84),
-    jala(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 14).rotateZ(Math.PI / 2), muda, 1.2, 1.02, 1.1),
   )
   // punggung bukit di dalam layar
   const bukit = (titik, warna, z) => {
@@ -333,7 +392,25 @@ function bioskop() {
   }
   // popcorn
   g.add(tabung(0.15, 0.11, 0.28, '#e4483b', 0.68, 0.14, 0.9, 8))
-  for (const [x, y, z] of [[0.62, 0.45, 0.88], [0.74, 0.45, 0.92], [0.68, 0.5, 0.86], [0.68, 0.46, 0.98]]) g.add(jala(new THREE.IcosahedronGeometry(0.075, 0), krem, x, y, z))
+  for (const [x, y, z] of [[0.62, 0.45, 0.88], [0.74, 0.45, 0.92], [0.68, 0.46, 0.98]]) g.add(jala(new THREE.IcosahedronGeometry(0.075, 0), krem, x, y, z))
+  const letup = [[0.68, 0.5, 0.86, 0], [0.64, 0.47, 0.94, 0.4], [0.73, 0.47, 0.88, 0.7]].map(([x, y, z, fase]) => {
+    const m = jala(new THREE.IcosahedronGeometry(0.06, 0), krem, x, y, z)
+    return Object.assign(m, { userData: { y, fase } })
+  })
+  // matahari di layar naik mengikuti garis waktu video
+  const surya = jala(new THREE.CircleGeometry(0.36, 20), lampu, 0.35, 1.45, -0.893)
+  surya.castShadow = false
+  const garis = jala(new THREE.BoxGeometry(2.6, 0.08, 0.05).translate(1.3, 0, 0), lampu, -1.3, 0.62, -0.92)
+  // gulungan film berlubang, supaya putarannya terlihat
+  const rol = [0.84, 1.1].map((z) => {
+    const r = grup(jala(new THREE.CylinderGeometry(0.15, 0.15, 0.05, 14).rotateZ(Math.PI / 2), muda))
+    for (let i = 0; i < 3; i++) {
+      const a = (i / 3) * Math.PI * 2
+      r.add(jala(new THREE.CylinderGeometry(0.038, 0.038, 0.06, 8).rotateZ(Math.PI / 2), tua, 0, Math.sin(a) * 0.085, Math.cos(a) * 0.085))
+    }
+    r.position.set(1.2, 1.02, z)
+    return gabung(r)
+  })
   // Tombol putar yang melayang. dunia.js menggerakkan grup ini di sekitar y = 2.
   const segitiga = new THREE.Shape([new THREE.Vector2(-0.13, -0.2), new THREE.Vector2(0.23, 0), new THREE.Vector2(-0.13, 0.2)])
   const apung = grup(
@@ -343,7 +420,17 @@ function bioskop() {
   apung.position.set(0, 2, -1)
   g.add(apung)
   g.userData.apung = apung
-  return g
+  return hidupkan(g, [surya, garis, ...rol, ...letup], (t) => {
+    const u = (t % 14) / 14
+    garis.scale.x = Math.max(0.01, u)
+    surya.position.y = 1.12 + Math.sin(u * Math.PI) * 0.72 // terbit, lalu terbenam tepat saat video berulang
+    for (const r of rol) r.rotation.x = t * 1.8
+    for (const m of letup) {
+      const l = Math.min(1, ((t * 0.8 + m.userData.fase) % 1) / 0.6)
+      m.position.y = m.userData.y + Math.sin(l * Math.PI) * 0.32
+      m.rotation.set(l * 5, l * 3, 0)
+    }
+  })
 }
 
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.

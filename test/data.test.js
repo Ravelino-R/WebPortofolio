@@ -43,6 +43,25 @@ test('semua jenis bangunan bisa dibuat dan digabung', () => {
   for (const [nama, buat] of Object.entries(pembuat)) assert.ok(gabung(buat()).children.length, nama)
 })
 
+test('tiap bangunan proyek punya animasi yang tidak pernah rusak', () => {
+  for (const { id, bangunan } of tempat.filter((t) => t.jenis === 'proyek' && t.bangunan !== 'toko')) {
+    const g = pembuat[bangunan]()
+    const { bagian, gerak } = g.userData
+    assert.ok(bagian?.length && gerak, `${id}: belum ada animasi`)
+    gabung(g, bagian)
+    const pose = () => JSON.stringify(bagian.map((o) => [...o.position, ...o.rotation.toArray().slice(0, 3), ...o.scale]))
+    gerak(0)
+    const awal = pose()
+    for (let t = 0; t < 60; t += 0.13) {
+      gerak(t)
+      assert.ok(!pose().includes('null'), `${id}: nilai rusak pada detik ${t}`)
+      for (const o of bagian) assert.ok(o.position.length() < 4, `${id}: bagian terlempar`)
+    }
+    gerak(1.3)
+    assert.notEqual(pose(), awal, `${id}: tidak bergerak`)
+  }
+})
+
 test('proyek baru mendapat petak sendiri, lahan mengalah saat pulau penuh', () => {
   const tetap = [{ id: 'kontak', sudut: 0 }, { id: 'tentang', sudut: 150 }]
   const lahan = { id: 'lahan', jenis: 'pintasan' }

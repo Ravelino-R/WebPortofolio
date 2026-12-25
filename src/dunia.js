@@ -37,7 +37,8 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   const sasaran = [pohonBesar]
   for (const t of tempat) {
     const g = pembuat[t.bangunan](t.warna)
-    gabung(g, g.userData.apung ? [g.userData.apung] : [])
+    gabung(g, [g.userData.apung, ...(g.userData.bagian ?? [])].filter(Boolean))
+    g.userData.gerak?.(5) // pose diam untuk pengunjung yang mengurangi gerakan
     g.position.copy(letak(t.sudut, JARAK_BANGUNAN))
     const hadap = t.hadap ?? t.sudut
     g.rotation.y = rad(hadap)
@@ -342,7 +343,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
       const besar = s * tampak(a, arahKamera)
       o.visible = besar > 0.01
       o.scale.setScalar(besar)
-      o.position.set(Math.sin(a) * r, y + Math.sin(waktu * 0.6 + a * 3) * ayun + (o.userData.id === 'balon' ? naikBalon : 0), Math.cos(a) * r)
+      o.position.set(Math.sin(a) * r, y + (g ? Math.sin(waktu * 0.6 + a * 3) * ayun : 0) + (o.userData.id === 'balon' ? naikBalon : 0), Math.cos(a) * r)
     }
     for (const k of kawanan) {
       k.g.position.set(Math.sin(k.a) * k.r, k.y + Math.sin(k.a * 5) * 0.8, Math.cos(k.a) * k.r)
@@ -358,6 +359,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     for (const [id, o] of bangunan) {
       const s = sorot === id ? 1.06 : 1
       o.scale.setScalar(g ? o.scale.x + (s - o.scale.x) * Math.min(1, dt * 12) : s)
+      if (g) o.userData.gerak?.(waktu)
       if (o.userData.apung && g) { o.userData.apung.position.y = 2 + Math.sin(waktu * 2) * 0.1; o.userData.apung.rotation.y = waktu * 0.8 }
     }
     for (const l of label) {
