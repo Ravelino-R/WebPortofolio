@@ -52,7 +52,7 @@ test('tiap bangunan proyek punya animasi yang tidak pernah rusak', () => {
     const pose = () => JSON.stringify(bagian.map((o) => [...o.position, ...o.rotation.toArray().slice(0, 3), ...o.scale]))
     gerak(0)
     const awal = pose()
-    for (let t = 0; t < 60; t += 0.13) {
+    for (let t = -0.05; t < 60; t += 0.13) { // waktu bingkai pertama bisa sedikit negatif
       gerak(t)
       assert.ok(!pose().includes('null'), `${id}: nilai rusak pada detik ${t}`)
       for (const o of bagian) assert.ok(o.position.length() < 4, `${id}: bagian terlempar`)

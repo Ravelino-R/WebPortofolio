@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -143,6 +143,36 @@ export const tempat = [
     tautan: [
       { label: 'Coba situsnya', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/Lapang/' },
       { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/Lapang' },
+    ],
+  },
+  {
+    id: 'antre',
+    jenis: 'proyek',
+    bangunan: 'barbershop',
+    sudut: -100,
+    hadap: -60,
+    label: 'Antre',
+    judul: 'Antre',
+    ringkas: 'Demo antrean barbershop. Ambil nomor dari HP, datang saat dipanggil.',
+    uraian:
+      'Pelanggan menarik karcis di HP dan melihat posisinya bergerak sendiri. Begitu tukang cukur memanggil, server mengirim perubahannya ke HP dan TV di ruang tunggu, tanpa memuat ulang halaman.',
+    fitur: [
+      'Tiga layar yang tersambung langsung: HP pelanggan, tukang cukur, dan TV',
+      'Nomor tidak pernah ganda, walaupun banyak orang mengambilnya bersamaan',
+      'Perkiraan waktu tunggu menurut lama cukur dan jumlah kursi',
+      'Beranda yang bisa langsung dimainkan tanpa menunggu server',
+    ],
+    teknologi: ['Go', 'React', 'TypeScript', 'PostgreSQL'],
+    catatan: 'Ini demo: barbershop, nama, dan antreannya contoh. Tiap demo berlaku 24 jam.',
+    gambar: [
+      { src: 'proyek/antre/beranda.jpg', alt: 'Beranda Antre dengan simulasi HP, TV, dan tukang cukur; nomor A-015 sedang dipanggil', w: 1440, h: 900 },
+      { src: 'proyek/antre/tukang.jpg', alt: 'Layar tukang cukur dengan dua kursi, daftar tunggu, dan QR untuk pelanggan', w: 1440, h: 900 },
+      { src: 'proyek/antre/tv.jpg', alt: 'Layar TV ruang tunggu dengan nomor yang dipanggil berwarna kuning', w: 1440, h: 900 },
+      { src: 'proyek/antre/ponsel.jpg', alt: 'Tiga tampilan di HP: menarik karcis, menunggu, dan dipanggil', w: 1440, h: 900 },
+    ],
+    tautan: [
+      { label: 'Coba situsnya', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/Antre/' },
+      { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/Antre' },
     ],
   },
   {

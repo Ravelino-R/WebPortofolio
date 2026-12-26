@@ -489,6 +489,91 @@ function lapangan() {
     })
   })
 }
+// Barbershop: tiang bergaris berputar, papan nomor berganti, dan pelanggan maju satu per satu ke pintu.
+function barbershop() {
+  const hitam = '#1b2027', putih = '#ffffff', kuning = '#d9ee2b', merah = '#e4483b', biru = '#1d5fb4'
+  const g = grup(
+    kotak(3.4, 0.14, 2.7, '#dfe3e6', 0, 0, 0),
+    kotak(2.7, 1.5, 1.5, '#f4f6f7', -0.2, 0.14, -0.55),
+    kotak(2.9, 0.14, 1.7, hitam, -0.2, 1.64, -0.55),
+    kotak(2.74, 0.18, 1.54, hitam, -0.2, 0.14, -0.55),
+    // jendela, cermin di sisi kiri, dan pintu yang terbuka
+    kotak(1.25, 0.8, 0.06, kaca, -0.8, 0.5, 0.21),
+    kotak(1.37, 0.06, 0.12, hitam, -0.8, 0.44, 0.22),
+    kotak(0.04, 0.8, 0.09, hitam, -0.8, 0.5, 0.21),
+    kotak(0.06, 0.7, 0.8, kaca, -1.55, 0.55, -0.55),
+    kotak(0.62, 1.12, 0.05, hitam, 0.35, 0.14, 0.21),
+    kotak(0.48, 1, 0.06, lampu, 0.35, 0.16, 0.215),
+    // papan nomor di atap
+    kotak(1.5, 0.82, 0.16, hitam, -0.2, 1.9, -0.05),
+    kotak(0.08, 0.14, 0.08, hitam, -0.7, 1.77, -0.05),
+    kotak(0.08, 0.14, 0.08, hitam, 0.3, 1.77, -0.05),
+    // kursi cukur di teras
+    tabung(0.2, 0.24, 0.06, hitam, -1.1, 0.14, 0.85, 12),
+    tabung(0.05, 0.05, 0.2, '#9aa7a5', -1.1, 0.2, 0.85),
+    kotak(0.42, 0.12, 0.42, merah, -1.1, 0.38, 0.85),
+    kotak(0.42, 0.44, 0.1, merah, -1.1, 0.48, 0.66),
+    kotak(0.26, 0.14, 0.08, merah, -1.1, 0.94, 0.66),
+    kotak(0.06, 0.06, 0.34, hitam, -1.34, 0.6, 0.84),
+    kotak(0.06, 0.06, 0.34, hitam, -0.86, 0.6, 0.84),
+    // dudukan dan tutup tiang bergaris
+    tabung(0.15, 0.17, 0.1, hitam, 0.93, 0.6, 0.38, 12),
+    tabung(0.17, 0.15, 0.1, hitam, 0.93, 1.42, 0.38, 12),
+    jala(new THREE.IcosahedronGeometry(0.11, 1), lampu, 0.93, 1.58, 0.38),
+    kotak(0.08, 0.08, 0.24, hitam, 0.93, 0.61, 0.26),
+    kotak(0.08, 0.08, 0.24, hitam, 0.93, 1.43, 0.26),
+  )
+  // tenda bergaris di atas jendela dan pintu
+  for (let i = 0; i < 9; i++) {
+    const o = kotak(0.26, 0.05, 0.5, i % 2 ? putih : kuning, -1.24 + i * 0.26, 1.42, 0.4)
+    o.rotation.x = 0.45
+    g.add(o)
+  }
+  const layar = new THREE.MeshStandardMaterial({ color: kuning, emissive: kuning, emissiveIntensity: 0.7 })
+  // angka tujuh ruas: "1" tetap, angka di kanannya berganti dari 2 sampai 5
+  const ruas = (x, y, tegak) => kotak(tegak ? 0.07 : 0.24, tegak ? 0.24 : 0.07, 0.04, layar, x, y - (tegak ? 0.12 : 0.035), 0.05)
+  g.add(ruas(-0.36, 2.45, true), ruas(-0.36, 2.17, true))
+  const X = 0.02, angka = [ruas(X, 2.59), ruas(X + 0.14, 2.45, true), ruas(X + 0.14, 2.17, true), ruas(X, 2.03), ruas(X - 0.14, 2.17, true), ruas(X - 0.14, 2.45, true), ruas(X, 2.31)]
+  const NYALA = ['1101101', '1111001', '0110011', '1011011'] // 2, 3, 4, 5
+
+  // Garis miring: muka tabung dibagi tiga warna menurut sudut dan tingginya.
+  const badan = new THREE.CylinderGeometry(0.13, 0.13, 0.74, 12, 12, true).toNonIndexed(), p = badan.attributes.position
+  const warna = [putih, merah, putih, biru].map((w) => ({ w, titik: [] }))
+  for (let i = 0; i < p.count; i += 6) {
+    const muka = i / 6
+    for (let k = i; k < i + 6; k++) warna[Math.floor(((muka % 12) + Math.floor(muka / 12)) / 3) % 4].titik.push(p.getX(k), p.getY(k), p.getZ(k))
+  }
+  const tiang = gabung(grup(...warna.map(({ w, titik }) => {
+    const geo = new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(titik, 3))
+    geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((titik.length / 3) * 2), 2)) // gabung() butuh atribut yang sama
+    geo.computeVertexNormals()
+    return jala(geo, w)
+  })))
+  tiang.position.set(0.93, 1.06, 0.38)
+
+  // Empat orang bergiliran: tiga tempat antre, dan satu di balik pintu.
+  const TEMPAT = [[0.35, 0.9], [0.88, 1], [1.4, 0.9], [1.5, 0.1]], PINTU = [0.35, 0.3]
+  const orang = [kuning, '#ff8f7d', '#4cc0d4', '#8a5bc4'].map((baju) => gabung(grup(
+    tabung(0.1, 0.15, 0.36, baju, 0, 0, 0, 8),
+    jala(new THREE.IcosahedronGeometry(0.12, 1), '#e8b48c', 0, 0.46, 0),
+    jala(new THREE.IcosahedronGeometry(0.125, 1).scale(1, 0.7, 1), '#3a2a22', 0, 0.52, -0.025),
+  )))
+  return hidupkan(g, [tiang, ...angka, ...orang], (t) => {
+    tiang.rotation.y = t * 1.5
+    t = Math.max(0, t)
+    const giliran = Math.floor(t / 4), u = Math.min(1, t % 4), maju = u * u * (3 - 2 * u)
+    const nyala = NYALA[giliran % 4]
+    angka.forEach((r, i) => { r.scale.z = nyala[i] === '1' ? 1 : 0.01; r.position.z = nyala[i] === '1' ? 0.05 : 0 })
+    orang.forEach((o, i) => {
+      const dari = (((i - giliran) % 4) + 4) % 4
+      const a = TEMPAT[dari], b = dari ? TEMPAT[dari - 1] : PINTU
+      o.position.set(a[0] + (b[0] - a[0]) * maju, 0.14 + Math.abs(Math.sin(u * Math.PI * 3)) * 0.07, a[1] + (b[1] - a[1]) * maju)
+      // masuk pintu: mengecil; datang dari belakang: membesar
+      o.scale.setScalar(dari === 0 ? Math.max(0.01, 1 - maju) : dari === 3 ? Math.max(0.01, maju) : 1)
+    })
+  })
+}
+
 const ATAS = new THREE.Vector3(0, 1, 0)
 
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
@@ -515,7 +600,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 13.6

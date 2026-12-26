@@ -23,7 +23,7 @@ Kalau Node dipasang lewat fnm, tambahkan `fnm exec --using=default` di depan, mi
 
 Semua teks, gambar, kontak, dan proyek ada di `src/data.js`.
 
-**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri. Pulau muat 9 proyek; `npm test` memberi tahu kalau penuh.
+**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri. Dengan susunan sekarang masih muat 2 proyek lagi; `npm test` memberi tahu kalau penuh.
 
 **Kontak dan CV:** ubah `nilai` dan `href` di blok `kontak`. Untuk memperbarui CV, timpa `public/Ravelino_Radissey_CV.pdf`. Tautan yang belum siap bisa diberi `contoh: true` supaya tidak bisa diklik.
 
