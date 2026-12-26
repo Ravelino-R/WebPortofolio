@@ -7,6 +7,7 @@ export const teks = {
   id: {
     judulHalaman: 'Ravelino Radissey, pembuat website',
     deskripsi: 'Portofolio 3D interaktif Ravelino Radissey. Jelajahi pulau kecil berisi website buatannya.',
+    altPratinjau: 'Pulau melayang berisi bangunan kecil, satu untuk tiap proyek Ravelino Radissey',
     menuUtama: 'Menu utama', karya: 'Karya', tentang: 'Tentang', kontak: 'Kontak',
     malam: 'Malam', siang: 'Siang', daftar: 'Daftar', pulau: 'Pulau',
     tempatDiPulau: 'Tempat di pulau', lihatKarya: 'Lihat karya', hubungi: 'Hubungi saya',
@@ -17,6 +18,7 @@ export const teks = {
   en: {
     judulHalaman: 'Ravelino Radissey, website builder',
     deskripsi: 'The interactive 3D portfolio of Ravelino Radissey. Explore a small island filled with handmade websites.',
+    altPratinjau: 'A floating island with small buildings, one for each project by Ravelino Radissey',
     menuUtama: 'Main menu', karya: 'Work', tentang: 'About', kontak: 'Contact',
     malam: 'Night', siang: 'Day', daftar: 'List', pulau: 'Island',
     tempatDiPulau: 'Places on the island', lihatKarya: 'See my work', hubungi: 'Contact me',
@@ -44,10 +46,10 @@ export function isiBahasa(bahasa) {
   }
 }
 
-// Urutan: alamat (?lang=en), pilihan terakhir pengunjung, lalu bahasa browser.
+// Urutan: alamat (?lang=en atau /en), pilihan terakhir pengunjung, lalu bahasa browser.
 // Browser yang tidak mencantumkan bahasa Indonesia sama sekali mendapat versi Inggris.
-export function pilihBahasa(alamat, tersimpan, bahasaBrowser) {
-  const diminta = new URLSearchParams(alamat).get('lang')
+export function pilihBahasa({ search, pathname }, tersimpan, bahasaBrowser) {
+  const diminta = new URLSearchParams(search).get('lang') ?? (/\/en(\.html)?$/.test(pathname) ? 'en' : null)
   if (Object.hasOwn(teks, diminta ?? '')) return diminta
   if (Object.hasOwn(teks, tersimpan ?? '')) return tersimpan
   return bahasaBrowser.some((b) => /^(id|in)\b/i.test(b)) ? 'id' : 'en'

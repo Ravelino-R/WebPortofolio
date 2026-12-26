@@ -2,7 +2,7 @@
 
 Portofolio 3D interaktif Ravelino Radissey: pulau melayang, tiap bangunan berisi satu karya. Dibuat dengan Three.js dan Vite. Rancangan: `docs/rancangan.md`.
 
-**[Buka webnya: ravelino-r.github.io/WebPortofolio](https://ravelino-r.github.io/WebPortofolio/)** | **[English version](https://ravelino-r.github.io/WebPortofolio/?lang=en)**
+**[Buka webnya: ravelino-r.github.io/WebPortofolio](https://ravelino-r.github.io/WebPortofolio/)** | **[English version](https://ravelino-r.github.io/WebPortofolio/en)**
 
 ![Pulau di siang hari, dengan balon udara, layang-layang, dan bangunan tiap proyek](docs/gambar/siang.jpg)
 
@@ -23,7 +23,9 @@ Kalau Node dipasang lewat fnm, tambahkan `fnm exec --using=default` di depan, mi
 
 Semua teks, gambar, kontak, dan proyek ada di `src/data.js`. Terjemahan Inggrisnya di `src/data-en.js`.
 
-**Bahasa:** setiap teks baru di `data.js` perlu pasangannya di `data-en.js` dengan `id` yang sama; `npm test` memberi tahu yang belum ada. Pengunjung yang browsernya tidak memakai bahasa Indonesia langsung mendapat versi Inggris. Untuk memaksa bahasa, tambahkan `?lang=en` atau `?lang=id` di alamat.
+**Bahasa:** setiap teks baru di `data.js` perlu pasangannya di `data-en.js` dengan `id` yang sama; `npm test` memberi tahu yang belum ada. Pengunjung yang browsernya tidak memakai bahasa Indonesia langsung mendapat versi Inggris. Untuk memaksa bahasa, buka `/en` atau tambahkan `?lang=id` di alamat.
+
+**Pratinjau saat tautan dibagikan:** gambarnya `public/pratinjau-id.jpg` dan `public/pratinjau-en.jpg` (1200 x 630, di bawah 300 KB), teksnya di `src/bahasa.js`, dan alamat situsnya di `vite.config.js`.
 
 **Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri. Dengan susunan sekarang masih muat 2 proyek lagi; `npm test` memberi tahu kalau penuh.
 

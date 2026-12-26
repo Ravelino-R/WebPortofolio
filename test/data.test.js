@@ -4,6 +4,7 @@ import { existsSync } from 'node:fs'
 import { readFileSync } from 'node:fs'
 import { tempat } from '../src/data.js'
 import { tempatEn, tautanEn } from '../src/data-en.js'
+import { kepala, ALAMAT } from '../vite.config.js'
 import { teks, isiBahasa, pilihBahasa } from '../src/bahasa.js'
 import { tataLetak, selisih, AIR_TERJUN, JARAK_MIN } from '../src/tata-letak.js'
 import { pembuat, gabung } from '../src/bangunan.js'
@@ -68,11 +69,25 @@ test('versi Inggris hanya mengganti teks', () => {
 })
 
 test('bahasa dipilih dari alamat, lalu ingatan, lalu browser', () => {
-  assert.equal(pilihBahasa('?lang=en', 'id', ['id-ID']), 'en')
-  assert.equal(pilihBahasa('?lang=xx', 'id', ['en-US']), 'id')
-  assert.equal(pilihBahasa('', null, ['en-US', 'id']), 'id')
-  assert.equal(pilihBahasa('', null, ['en-US']), 'en')
-  assert.equal(pilihBahasa('', 'toString', ['id-ID']), 'id')
+  const di = (search, pathname = '/WebPortofolio/') => ({ search, pathname })
+  assert.equal(pilihBahasa(di('?lang=en'), 'id', ['id-ID']), 'en')
+  assert.equal(pilihBahasa(di('?lang=xx'), 'id', ['en-US']), 'id')
+  assert.equal(pilihBahasa(di(''), null, ['en-US', 'id']), 'id')
+  assert.equal(pilihBahasa(di(''), null, ['en-US']), 'en')
+  assert.equal(pilihBahasa(di(''), 'toString', ['id-ID']), 'id')
+  assert.equal(pilihBahasa(di('', '/WebPortofolio/en'), 'id', ['id-ID']), 'en')
+  assert.equal(pilihBahasa(di('?lang=id', '/WebPortofolio/en'), null, ['en-US']), 'id')
+})
+
+test('pratinjau tautan lengkap dan gambarnya cukup kecil untuk WhatsApp', () => {
+  for (const b of ['id', 'en']) {
+    const html = kepala(b)
+    const gambar = html.match(/property="og:image" content="([^"]+)"/)[1]
+    assert.ok(gambar.startsWith(ALAMAT), gambar)
+    const isi = readFileSync(new URL(`../public/${gambar.slice(ALAMAT.length)}`, import.meta.url))
+    assert.ok(isi.length < 300_000, `${gambar}: ${isi.length} byte`)
+    for (const k of ['og:title', 'og:description', 'og:url', 'og:image:alt']) assert.match(html, new RegExp(`property="${k}" content="[^"]{10,}"`))
+  }
 })
 
 test('semua jenis bangunan bisa dibuat dan digabung', () => {

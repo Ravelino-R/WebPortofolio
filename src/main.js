@@ -17,7 +17,7 @@ function muatBahasa(b) {
   ;({ profil, tempat } = isiBahasa(b))
   halaman = tempat.filter((t) => t.jenis !== 'pintasan')
 }
-muatBahasa(pilihBahasa(location.search, ingatan.baca(), navigator.languages ?? [navigator.language]))
+muatBahasa(pilihBahasa(location, ingatan.baca(), navigator.languages ?? [navigator.language]))
 const kurangiGerak = matchMedia('(prefers-reduced-motion: reduce)')
 
 let dunia = null
@@ -156,9 +156,8 @@ function tulisHalaman() {
 function gantiBahasa(b) {
   muatBahasa(b)
   ingatan.tulis(b)
-  const alamat = new URL(location.href)
-  alamat.searchParams.set('lang', b)
-  history.replaceState(null, '', alamat)
+  // Alamat /en punya pratinjau Inggris saat dibagikan. Masih satu folder, jadi gambar tetap ketemu.
+  history.replaceState(null, '', (b === 'en' ? 'en' : './?lang=id') + location.hash)
   tulisHalaman()
   if (terbuka) { terbuka = halaman.find((t) => t.id === terbuka.id); isiPanel(terbuka) }
   dunia?.tulisLabel(tempat)
