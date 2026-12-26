@@ -141,11 +141,38 @@ export const tempatEn = {
   tentang: {
     label: 'About me',
     judul: 'About me',
-    ringkas: "I'm Ravelino Radissey, a website builder.",
+    ringkas: "I'm Ravelino Radissey, an Informatics Engineering graduate who builds websites.",
     uraian:
       'I take sites from design to ready to use, from business pages to 3D worlds like the one you are exploring.',
+    pengalaman: [
+      {
+        nama: 'Freelance Web QA',
+        tempat: 'PT. Interindo Multimedia, West Jakarta',
+        waktu: 'Jan 2026 – May 2026',
+        isi: 'Tested web applications by hand before release, wrote test scenarios, and reported bugs with clear steps to reproduce them.',
+      },
+      {
+        nama: 'Backend Development Intern',
+        tempat: 'Telkom Indonesia, Jakarta',
+        waktu: 'Feb 2025 – Aug 2025',
+        isi: 'Built backend features in Golang, connected them to a React front end, and wrote and optimized database queries.',
+      },
+      {
+        nama: 'Full-Stack Development Intern',
+        tempat: 'LSIDB, Universitas Tarumanagara, West Jakarta',
+        waktu: 'Aug 2024 – Dec 2024',
+        isi: 'Built web features with ASP.NET, responsive interfaces with Bootstrap, APIs for internal systems, and SQL Server stored procedures.',
+      },
+    ],
+    pendidikan: [
+      { nama: "Bachelor's Degree in Informatics Engineering", tempat: 'Universitas Tarumanagara', waktu: '2022 – 2026', isi: 'GPA 3.84 / 4.00' },
+      { nama: 'Senior high school', tempat: 'SMA Negeri 1 Langke Rembong' },
+    ],
     keahlian: [
-      { nama: 'Web pages', isi: 'HTML, CSS, JavaScript, TypeScript, Astro' },
+      { nama: 'Programming languages', isi: 'Golang, C#, Java, Python, JavaScript, TypeScript, C++' },
+      { nama: 'Web', isi: 'React, Node.js, ASP.NET, Flask, Astro, Bootstrap, HTML, CSS' },
+      { nama: 'Databases', isi: 'PostgreSQL, SQL Server, MongoDB' },
+      { nama: 'Tools', isi: 'Git, Linux/WSL, Figma, Microsoft Excel' },
       { nama: '3D in the browser', isi: 'Three.js. Every building on this island is made with code.' },
       { nama: 'Attention to detail', isi: 'Phone layouts, keyboard access, automated tests' },
     ],

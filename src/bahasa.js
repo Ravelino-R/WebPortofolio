@@ -13,6 +13,7 @@ export const teks = {
     tempatDiPulau: 'Tempat di pulau', lihatKarya: 'Lihat karya', hubungi: 'Hubungi saya',
     petunjuk: 'Geser untuk memutar pulau, pilih bangunan untuk masuk.',
     tutup: 'Tutup', contoh: 'Contoh', gambar: 'Gambar', fitur: 'Yang bisa dilakukan', teknologi: 'Dibuat dengan',
+    pengalaman: 'Pengalaman', pendidikan: 'Pendidikan', keahlian: 'Keahlian',
     catatanGambar: '',
   },
   en: {
@@ -24,6 +25,7 @@ export const teks = {
     tempatDiPulau: 'Places on the island', lihatKarya: 'See my work', hubungi: 'Contact me',
     petunjuk: 'Drag to turn the island, pick a building to go in.',
     tutup: 'Close', contoh: 'Sample', gambar: 'Images of', fitur: 'What it does', teknologi: 'Built with',
+    pengalaman: 'Experience', pendidikan: 'Education', keahlian: 'Skills',
     catatanGambar: 'The screenshots show the Indonesian interface.',
   },
 }

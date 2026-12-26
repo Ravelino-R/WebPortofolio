@@ -182,11 +182,39 @@ export const tempat = [
     sudut: 150,
     label: 'Tentang saya',
     judul: 'Tentang saya',
-    ringkas: 'Saya Ravelino Radissey, pembuat website.',
+    ringkas: 'Saya Ravelino Radissey, lulusan Teknik Informatika yang membuat website.',
     uraian:
       'Saya mengerjakan situs dari rancangan sampai siap dipakai, mulai dari halaman usaha sampai dunia 3D seperti yang sedang Anda jelajahi.',
+    // Pengalaman, pendidikan, dan keahlian mengikuti CV di public/. Perbarui keduanya bersamaan.
+    pengalaman: [
+      {
+        nama: 'QA web lepas',
+        tempat: 'PT. Interindo Multimedia, Jakarta Barat',
+        waktu: 'Jan 2026 – Mei 2026',
+        isi: 'Menguji aplikasi web secara manual sebelum rilis, menyusun skenario uji, dan melaporkan bug lengkap dengan langkah untuk mengulangnya.',
+      },
+      {
+        nama: 'Magang backend',
+        tempat: 'Telkom Indonesia, Jakarta',
+        waktu: 'Feb 2025 – Agu 2025',
+        isi: 'Membuat fitur backend dengan Golang, menghubungkannya ke tampilan React, serta menulis dan mengoptimalkan query database.',
+      },
+      {
+        nama: 'Magang full-stack',
+        tempat: 'LSIDB, Universitas Tarumanagara, Jakarta Barat',
+        waktu: 'Agu 2024 – Des 2024',
+        isi: 'Membuat fitur web dengan ASP.NET, tampilan responsif dengan Bootstrap, API untuk sistem internal, dan stored procedure di SQL Server.',
+      },
+    ],
+    pendidikan: [
+      { nama: 'S1 Teknik Informatika', tempat: 'Universitas Tarumanagara', waktu: '2022 – 2026', isi: 'IPK 3,84 dari 4,00' },
+      { nama: 'SMA', tempat: 'SMA Negeri 1 Langke Rembong' },
+    ],
     keahlian: [
-      { nama: 'Halaman web', isi: 'HTML, CSS, JavaScript, TypeScript, Astro' },
+      { nama: 'Bahasa pemrograman', isi: 'Golang, C#, Java, Python, JavaScript, TypeScript, C++' },
+      { nama: 'Web', isi: 'React, Node.js, ASP.NET, Flask, Astro, Bootstrap, HTML, CSS' },
+      { nama: 'Database', isi: 'PostgreSQL, SQL Server, MongoDB' },
+      { nama: 'Alat kerja', isi: 'Git, Linux/WSL, Figma, Microsoft Excel' },
       { nama: '3D di browser', isi: 'Three.js. Semua bangunan di pulau ini dibuat lewat kode.' },
       { nama: 'Kerapian', isi: 'Tampilan ponsel, akses papan ketik, pengujian otomatis' },
     ],

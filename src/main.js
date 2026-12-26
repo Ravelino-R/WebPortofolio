@@ -40,6 +40,15 @@ function tautan(l) {
   return el('a', { href: l.href, ...luar, ...unduh }, ...isi)
 }
 
+function riwayat(judul, daftar) {
+  return daftar && el('section', {}, el('h3', {}, judul), el('ol', { class: 'riwayat' }, ...daftar.map((r) => el('li', {},
+    el('strong', {}, r.nama),
+    r.waktu && el('span', { class: 'waktu' }, r.waktu),
+    el('p', {}, r.tempat),
+    r.isi && el('p', {}, r.isi),
+  ))))
+}
+
 function isi(t, atribut = {}, atributJudul = {}) {
   return el('article', { class: `isi ${t.jenis}`, ...atribut },
     el('h2', atributJudul, t.judul),
@@ -49,7 +58,10 @@ function isi(t, atribut = {}, atributJudul = {}) {
     el('p', {}, t.uraian),
     t.fitur && el('section', {}, el('h3', {}, T.fitur), el('ul', {}, ...t.fitur.map((f) => el('li', {}, f)))),
     t.teknologi && el('section', {}, el('h3', {}, T.teknologi), el('p', {}, t.teknologi.join(', '))),
-    t.keahlian && el('dl', {}, ...t.keahlian.map((k) => el('div', {}, el('dt', {}, k.nama), el('dd', {}, k.isi)))),
+    riwayat(T.pengalaman, t.pengalaman),
+    riwayat(T.pendidikan, t.pendidikan),
+    t.keahlian && el('section', {}, el('h3', {}, T.keahlian),
+      el('dl', {}, ...t.keahlian.map((k) => el('div', {}, el('dt', {}, k.nama), el('dd', {}, k.isi))))),
     t.tautan?.length && el('div', { class: 'tautan' }, ...t.tautan.map(tautan)),
     t.catatan && el('p', { class: 'catatan' }, [t.catatan, T.catatanGambar].filter(Boolean).join(' ')),
   )

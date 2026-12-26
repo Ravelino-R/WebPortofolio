@@ -124,6 +124,11 @@ h1, h2, h3 { line-height: 1.05; text-wrap: balance; }
 .isi ul { padding-left: 1.15rem; display: grid; gap: .35rem; }
 .isi dl { display: grid; gap: .9rem; }
 .isi dt { font-weight: 700; }
+.tentang section { margin-top: .75rem; }
+.riwayat { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.riwayat li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 1rem; }
+.riwayat p { flex-basis: 100%; }
+.waktu, .riwayat strong + p, .waktu + p { color: var(--redup); font-size: .95rem; }
 .catatan { color: var(--redup); font-size: .95rem; }
 .galeri { display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; border-radius: 12px; padding-bottom: .5rem; scrollbar-color: var(--garis) transparent; }
 .galeri img { flex: 0 0 92%; width: 92%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 12px; scroll-snap-align: start; background: var(--lunak); }

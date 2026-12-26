@@ -49,6 +49,10 @@ test('semua isi punya terjemahan Inggris di data-en.js', () => {
     assert.ok(e, `${t.id}: belum ada di data-en.js`)
     for (const k of ['label', 'judul', 'ringkas', 'uraian', 'catatan']) assert.equal(!!e[k], !!t[k], `${t.id}: ${k}`)
     for (const k of ['fitur', 'keahlian']) assert.equal(e[k]?.length, t[k]?.length, `${t.id}: jumlah ${k}`)
+    for (const k of ['pengalaman', 'pendidikan']) {
+      const bentuk = (d) => d?.map((r) => Object.keys(r).sort().join())
+      assert.deepEqual(bentuk(e[k]), bentuk(t[k]), `${t.id}: ${k}`)
+    }
     assert.equal(e.alt?.length, t.gambar?.length, `${t.id}: jumlah alt`)
     for (const l of t.tautan ?? []) assert.ok(tautanEn[l.label], `${t.id}: tautan "${l.label}" belum ada di tautanEn`)
   }
