@@ -181,13 +181,14 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   const label = tempat.map((t) => {
     const b = document.createElement('button')
     b.type = 'button'
-    b.append(Object.assign(document.createElement('span'), { textContent: t.label }))
+    const teks = Object.assign(document.createElement('span'), { textContent: t.label })
+    b.append(teks)
     b.onclick = () => pilih(t)
     b.onpointerenter = () => { sorot = t.id }
     b.onpointerleave = () => { sorot = null }
     wadahLabel.append(b)
     const tinggi = new THREE.Box3().setFromObject(bangunan.get(t.id)).max.y
-    return { b, id: t.id, titik: letak(t.sudut, JARAK_BANGUNAN).setY(tinggi + 0.35) }
+    return { b, teks, id: t.id, titik: letak(t.sudut, JARAK_BANGUNAN).setY(tinggi + 0.35) }
   })
 
   const kendali = new OrbitControls(kamera, kanvas)
@@ -386,6 +387,12 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   ukur()
   return {
     fokus,
+    tulisLabel(baru) {
+      for (const l of label) {
+        l.teks.textContent = baru.find((t) => t.id === l.id).label
+        l.lebar = 0 // ukur ulang
+      }
+    },
     malam(n, langsung = false) { malamTuju = n ? 1 : 0; if (langsung) aturCahaya(malamTuju) },
     aktif(n) {
       nyala = n

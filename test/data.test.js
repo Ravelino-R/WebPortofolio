@@ -1,7 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { existsSync } from 'node:fs'
+import { readFileSync } from 'node:fs'
 import { tempat } from '../src/data.js'
+import { tempatEn, tautanEn } from '../src/data-en.js'
+import { teks, isiBahasa, pilihBahasa } from '../src/bahasa.js'
 import { tataLetak, selisih, AIR_TERJUN, JARAK_MIN } from '../src/tata-letak.js'
 import { pembuat, gabung } from '../src/bangunan.js'
 
@@ -37,6 +40,39 @@ test('tautan asli punya alamat, dan file lokalnya ada', () => {
     assert.ok(l.href, `${t.id}: ${l.label}`)
     if (!/^(https:|mailto:|tel:)/.test(l.href)) assert.ok(ada(l.href), l.href)
   }
+})
+
+test('semua isi punya terjemahan Inggris di data-en.js', () => {
+  for (const t of tempat) {
+    const e = tempatEn[t.id]
+    assert.ok(e, `${t.id}: belum ada di data-en.js`)
+    for (const k of ['label', 'judul', 'ringkas', 'uraian', 'catatan']) assert.equal(!!e[k], !!t[k], `${t.id}: ${k}`)
+    for (const k of ['fitur', 'keahlian']) assert.equal(e[k]?.length, t[k]?.length, `${t.id}: jumlah ${k}`)
+    assert.equal(e.alt?.length, t.gambar?.length, `${t.id}: jumlah alt`)
+    for (const l of t.tautan ?? []) assert.ok(tautanEn[l.label], `${t.id}: tautan "${l.label}" belum ada di tautanEn`)
+  }
+  assert.deepEqual(Object.keys(tempatEn).sort(), tempat.map((t) => t.id).sort())
+  assert.deepEqual(Object.keys(teks.en), Object.keys(teks.id))
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  for (const [, k] of html.matchAll(/data-t(?:-aria)?="(\w+)"/g)) assert.ok(teks.id[k] && teks.en[k], `index.html: ${k}`)
+})
+
+test('versi Inggris hanya mengganti teks', () => {
+  const en = isiBahasa('en').tempat
+  en.forEach((t, i) => {
+    const a = tempat[i]
+    assert.deepEqual([t.id, t.bangunan, t.sudut, t.hadap, t.buka], [a.id, a.bangunan, a.sudut, a.hadap, a.buka])
+    assert.deepEqual(t.gambar?.map((g) => g.src), a.gambar?.map((g) => g.src))
+    assert.deepEqual(t.tautan?.map((l) => l.href), a.tautan?.map((l) => l.href))
+  })
+})
+
+test('bahasa dipilih dari alamat, lalu ingatan, lalu browser', () => {
+  assert.equal(pilihBahasa('?lang=en', 'id', ['id-ID']), 'en')
+  assert.equal(pilihBahasa('?lang=xx', 'id', ['en-US']), 'id')
+  assert.equal(pilihBahasa('', null, ['en-US', 'id']), 'id')
+  assert.equal(pilihBahasa('', null, ['en-US']), 'en')
+  assert.equal(pilihBahasa('', 'toString', ['id-ID']), 'id')
 })
 
 test('semua jenis bangunan bisa dibuat dan digabung', () => {

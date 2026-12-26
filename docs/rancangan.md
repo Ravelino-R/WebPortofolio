@@ -10,7 +10,8 @@ Disetujui 2026-12-25.
 - Semua isi bisa dicapai lewat menu biasa dan papan ketik, tanpa menyentuh 3D.
 - Ada tampilan daftar. Tampilan ini otomatis dipakai kalau WebGL tidak tersedia.
 - Pengaturan "kurangi gerakan" di perangkat dihormati.
-- Isi hanya diubah di `src/data.js`. Data contoh diberi tanda sampai diganti.
+- Dua bahasa, Indonesia dan Inggris, berganti tanpa memuat ulang pulau (ditambahkan 2026-12-26).
+- Isi hanya diubah di `src/data.js` dan terjemahannya di `src/data-en.js`. Data contoh diberi tanda sampai diganti.
 - Tidak mengaku-aku: semua proyek ditulis sebagai situs dengan data contoh, bukan hasil kerja untuk klien.
 
 **Pilihan pendekatan.**
@@ -18,6 +19,6 @@ Disetujui 2026-12-25.
 2. Model dari Blender: lebih rinci, tetapi berat dan sulit ditambah sendiri.
 3. Spline: cepat dibuat, tetapi bergantung pada layanan luar.
 
-**Di luar cakupan.** CMS, form dengan server, blog, dan bahasa Inggris.
+**Di luar cakupan.** CMS, form dengan server, dan blog.
 
 **Urutan kerja.** Data dan uji datanya, halaman dan panel, dunia 3D, uji di browser, README.

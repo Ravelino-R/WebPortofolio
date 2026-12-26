@@ -12,12 +12,13 @@
 <body>
   <header class="atas">
     <a class="nama" href="#">Ravelino Radissey</a>
-    <nav aria-label="Menu utama">
-      <a href="#webtravel" data-karya>Karya</a>
-      <a href="#tentang">Tentang</a>
-      <a href="#kontak">Kontak</a>
+    <nav aria-label="Menu utama" data-t-aria="menuUtama">
+      <a href="#webtravel" data-karya data-t="karya">Karya</a>
+      <a href="#tentang" data-t="tentang">Tentang</a>
+      <a href="#kontak" data-t="kontak">Kontak</a>
     </nav>
     <div class="alat">
+      <button type="button" id="tombol-bahasa" lang="en" aria-label="Switch to English">EN</button>
       <button type="button" id="tombol-malam" aria-pressed="false">Malam</button>
       <button type="button" id="tombol-daftar" aria-pressed="false">Daftar</button>
     </div>
@@ -26,20 +27,20 @@
   <div id="dunia">
     <div class="langit" aria-hidden="true"><i class="matahari"></i><i class="bulan"></i><i class="jatuh"></i></div>
     <canvas id="kanvas" aria-hidden="true"></canvas>
-    <div id="label" role="group" aria-label="Tempat di pulau"></div>
+    <div id="label" role="group" aria-label="Tempat di pulau" data-t-aria="tempatDiPulau"></div>
     <section class="pembuka">
       <h1></h1>
       <p></p>
       <div class="aksi">
-        <a class="utama" href="#webtravel" data-karya>Lihat karya</a>
-        <a class="kedua" href="#kontak">Hubungi saya</a>
+        <a class="utama" href="#webtravel" data-karya data-t="lihatKarya">Lihat karya</a>
+        <a class="kedua" href="#kontak" data-t="hubungi">Hubungi saya</a>
       </div>
-      <p class="petunjuk">Geser untuk memutar pulau, pilih bangunan untuk masuk.</p>
+      <p class="petunjuk" data-t="petunjuk">Geser untuk memutar pulau, pilih bangunan untuk masuk.</p>
     </section>
   </div>
 
   <aside id="panel" aria-labelledby="judul-panel" tabindex="-1" hidden>
-    <button type="button" id="tutup">Tutup</button>
+    <button type="button" id="tutup" data-t="tutup">Tutup</button>
     <div id="isi-panel"></div>
     <div class="pindah">
       <a id="sebelum" href="#"></a>
@@ -48,7 +49,7 @@
   </aside>
 
   <main id="daftar" hidden></main>
-  <noscript><p style="padding:7rem 1.5rem">Halaman ini membutuhkan JavaScript. Karya saya: WebTravel (sewa vila dan mobil di Bali) dan KitchenWare (usaha dapur). <a href="https://github.com/Ravelino-R">Profil GitHub</a></p></noscript>
+  <noscript><p style="padding:7rem 1.5rem">Halaman ini membutuhkan JavaScript. <span lang="en">This page needs JavaScript.</span> <a href="https://github.com/Ravelino-R">GitHub</a></p></noscript>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

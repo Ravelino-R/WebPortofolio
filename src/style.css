@@ -152,7 +152,11 @@ h1, h2, h3 { line-height: 1.05; text-wrap: balance; }
 @media (max-width: 760px) {
   .atas { flex-wrap: wrap; row-gap: 0; padding: .4rem 1rem .1rem; background: var(--kertas); pointer-events: auto; }
   .alat button { background: var(--lunak); }
-  .atas nav { order: 3; width: 100%; margin-left: -.8rem; }
+  /* Dua baris: nama dengan Malam dan Daftar, lalu menu dengan tombol bahasa di ujungnya. */
+  .atas { column-gap: .5rem; }
+  .alat { display: contents; }
+  .atas nav { order: 1; flex: 1 0 calc(100% - 4rem); margin-left: -.8rem; }
+  #tombol-bahasa { order: 2; background: none; }
   .alat button { padding: 0 .7rem; font-size: .95rem; }
   .panel-buka .atas { display: none; }
   .matahari, .bulan { left: 66%; top: 17%; width: 4rem; height: 4rem; }
@@ -173,6 +177,8 @@ h1, h2, h3 { line-height: 1.05; text-wrap: balance; }
 }
 @media (max-width: 370px) {
   .nama { font-size: .9rem; }
+  .atas nav a { padding: 0 .55rem; }
+  .atas nav { margin-left: -.55rem; }
   .alat { gap: .35rem; }
   .alat button { padding: 0 .5rem; font-size: .85rem; }
   .utama, .kedua { padding: 0 .85rem; }

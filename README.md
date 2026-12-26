@@ -2,7 +2,7 @@
 
 Portofolio 3D interaktif Ravelino Radissey: pulau melayang, tiap bangunan berisi satu karya. Dibuat dengan Three.js dan Vite. Rancangan: `docs/rancangan.md`.
 
-**[Buka webnya: ravelino-r.github.io/WebPortofolio](https://ravelino-r.github.io/WebPortofolio/)**
+**[Buka webnya: ravelino-r.github.io/WebPortofolio](https://ravelino-r.github.io/WebPortofolio/)** | **[English version](https://ravelino-r.github.io/WebPortofolio/?lang=en)**
 
 ![Pulau di siang hari, dengan balon udara, layang-layang, dan bangunan tiap proyek](docs/gambar/siang.jpg)
 
@@ -21,7 +21,9 @@ Kalau Node dipasang lewat fnm, tambahkan `fnm exec --using=default` di depan, mi
 
 ## Mengubah isi
 
-Semua teks, gambar, kontak, dan proyek ada di `src/data.js`.
+Semua teks, gambar, kontak, dan proyek ada di `src/data.js`. Terjemahan Inggrisnya di `src/data-en.js`.
+
+**Bahasa:** setiap teks baru di `data.js` perlu pasangannya di `data-en.js` dengan `id` yang sama; `npm test` memberi tahu yang belum ada. Pengunjung yang browsernya tidak memakai bahasa Indonesia langsung mendapat versi Inggris. Untuk memaksa bahasa, tambahkan `?lang=en` atau `?lang=id` di alamat.
 
 **Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri. Dengan susunan sekarang masih muat 2 proyek lagi; `npm test` memberi tahu kalau penuh.
 
@@ -31,7 +33,9 @@ Semua teks, gambar, kontak, dan proyek ada di `src/data.js`.
 
 | File | Isi |
 | --- | --- |
-| `src/data.js` | Semua isi |
+| `src/data.js` | Semua isi, dalam bahasa Indonesia |
+| `src/data-en.js` | Terjemahan Inggris |
+| `src/bahasa.js` | Teks tombol dan menu dua bahasa, pemilihan bahasa |
 | `src/bangunan.js` | Bentuk pulau, bangunan, pohon, mobil |
 | `src/tata-letak.js` | Pembagian 12 petak di pulau |
 | `src/dunia.js` | Kamera, cahaya, siang dan malam, isi langit, klik |

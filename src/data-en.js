@@ -1,0 +1,160 @@
+// Terjemahan Inggris untuk isi di data.js, dipasangkan lewat `id`.
+// Yang tidak diterjemahkan (gambar, alamat, bangunan) tetap diambil dari data.js.
+// `alt` berurutan sama dengan `gambar`. `npm test` memberi tahu kalau ada yang belum diterjemahkan.
+
+export const profilEn = {
+  pembuka: 'I build websites. Each building on this island holds one project.',
+}
+
+// Teks tombol dan tautan di data.js -> bahasa Inggris
+export const tautanEn = {
+  'Coba situsnya': 'Try it live',
+  'Lihat kode': 'View code',
+  'Profil GitHub': 'GitHub profile',
+  'Unduh CV': 'Download CV',
+  'PDF, bahasa Inggris': 'PDF',
+  WhatsApp: 'WhatsApp',
+  Email: 'Email',
+  GitHub: 'GitHub',
+}
+
+export const tempatEn = {
+  webtravel: {
+    label: 'WebTravel',
+    judul: 'WebTravel',
+    ringkas: 'A villa and car rental site for Bali, with booking through WhatsApp.',
+    uraian:
+      'Travellers pick a villa or a car, see the estimated cost, then send a neatly prepared WhatsApp message. The business owner has no payment system to manage.',
+    fitur: [
+      'Car rental cost estimate, self-drive or with a driver',
+      'Villa search by area, number of bedrooms, and price',
+      'Two languages, Indonesian and English',
+      'Prices and content live in data files that are checked automatically',
+    ],
+    catatan: 'The names, prices, villas, and photos on this site are still samples.',
+    alt: [
+      'WebTravel home page with a photo of Mount Batur and the villa search',
+      'Car rental cost estimate',
+      'List of areas on the left and villa photos on the right',
+      'WebTravel on a phone screen',
+    ],
+  },
+  kitchenware: {
+    label: 'KitchenWare',
+    judul: 'KitchenWare',
+    ringkas: 'A landing page for a kitchen building business.',
+    uraian:
+      'Visitors drag a slider to turn a sketch into a finished kitchen, then plan their own before asking for a quote.',
+    fitur: [
+      'Slider from pencil sketch to finished kitchen',
+      'Kitchen planner: choose the layout, style, and room size',
+      'Gallery with a style filter',
+      'Automatic check that blocks the launch while sample content remains',
+    ],
+    catatan: 'The kitchen photos come from Unsplash and are not the work of the business.',
+    alt: [
+      'KitchenWare landing page with the sketch to finished kitchen slider',
+      'Kitchen planner with layout, style, and size options',
+      'Kitchen gallery with a style filter',
+    ],
+  },
+  topupshop: {
+    label: 'TopUpShop',
+    judul: 'TopUpShop',
+    ringkas: 'A game top-up demo that works like a toy machine.',
+    uraian:
+      'Buyers pick a game cartridge from the shelf, fill in their account, then press an amount. The receipt prints right beside the machine, with fees and promo discounts included.',
+    fitur: [
+      'Endless rotating cartridge shelf, with search and filters',
+      'Receipt that recalculates whenever a choice changes',
+      'Daily promo codes with a countdown to midnight',
+      'Sign-up, sign-in, and transaction history for each account',
+    ],
+    catatan:
+      'Payments and prices are simulated, and accounts are stored only in the browser. Game icons belong to their publishers; TopUpShop is not affiliated with them.',
+    alt: [
+      'TopUpShop home page with the game cartridge shelf and machine screen',
+      'Top-up machine with account fields, amount buttons, and receipt',
+      'Paid receipt after a simulated payment',
+    ],
+  },
+  mytv: {
+    label: 'MyTV',
+    judul: 'MyTV',
+    ringkas: 'A video sharing site with chapters, notes, and playlists.',
+    uraian:
+      'Viewers can note a key moment at its exact second, then jump back to it with one click. The twelve built-in videos are not recordings but animations drawn live by code.',
+    fitur: [
+      'Custom player with chapters, speed control, and keyboard shortcuts',
+      'Notes pinned to the exact second of a video',
+      'Reorderable playlists, watch history, and subscriptions',
+      'Video uploads, separate accounts, and light and dark modes',
+    ],
+    catatan:
+      'This is a demo without a server: accounts, uploads, and notes are stored only in the browser. Channels and view counts are samples.',
+    alt: [
+      'MyTV home page with featured videos and categories',
+      'Watch page with the player, chapters, and notes',
+      'A MyTV playlist in dark mode',
+    ],
+  },
+  lapang: {
+    label: 'Lapang',
+    judul: 'Lapang',
+    ringkas: 'A badminton court booking demo. No two people can book the same hour.',
+    uraian:
+      'Players pick a free hour on their phone without creating an account. If two people book the same hour at once, the database accepts one and rejects the other.',
+    fitur: [
+      'Live schedule: an hour someone else just booked turns to "taken" without a reload',
+      'Double bookings are rejected by the database, not just by the interface',
+      'Owner page for recording phone bookings, holidays, and prices',
+      'Simulated payment by QR or transfer, with a 15-minute limit',
+    ],
+    catatan: 'This is a demo: each sample sports hall lasts 24 hours, then is deleted. Payments are simulated, with no real money.',
+    alt: [
+      'Schedule for three courts with two hours selected on court 1',
+      'Simulated payment page with a QR code and the time left',
+      'Owner page with bookings per court and the details of one booking',
+      'The Lapang schedule, booking form, and payment on a phone screen',
+    ],
+  },
+  antre: {
+    label: 'Antre',
+    judul: 'Antre',
+    ringkas: 'A barbershop queue demo. Take a number on your phone, come when you are called.',
+    uraian:
+      'Customers pull a ticket on their phone and watch their place in line move on its own. As soon as the barber calls a number, the server sends the change to the phones and the waiting room TV, with no page reload.',
+    fitur: [
+      'Three screens connected live: customer phone, barber, and TV',
+      'Numbers are never duplicated, even when many people take one at once',
+      'Waiting time estimate based on haircut length and number of chairs',
+      'A home page you can play with right away, without waiting for the server',
+    ],
+    catatan: 'This is a demo: the barbershop, names, and queue are samples. Each demo lasts 24 hours.',
+    alt: [
+      'Antre home page simulating the phone, TV, and barber screens; number A-015 is being called',
+      'Barber screen with two chairs, the waiting list, and a QR code for customers',
+      'Waiting room TV with the called number in yellow',
+      'Three phone views: pulling a ticket, waiting, and being called',
+    ],
+  },
+  tentang: {
+    label: 'About me',
+    judul: 'About me',
+    ringkas: "I'm Ravelino Radissey, a website builder.",
+    uraian:
+      'I take sites from design to ready to use, from business pages to 3D worlds like the one you are exploring.',
+    keahlian: [
+      { nama: 'Web pages', isi: 'HTML, CSS, JavaScript, TypeScript, Astro' },
+      { nama: '3D in the browser', isi: 'Three.js. Every building on this island is made with code.' },
+      { nama: 'Attention to detail', isi: 'Phone layouts, keyboard access, automated tests' },
+    ],
+  },
+  kontak: {
+    label: 'Contact',
+    judul: 'Send a message',
+    ringkas: 'Need a website, or looking for someone to join your team?',
+    uraian: 'Tell me what you want to build, who it is for, and when you need it.',
+  },
+  lahan: { label: 'Your project?' },
+}

@@ -1,4 +1,4 @@
-import { profil, tempat } from './data.js'
+import { teks, isiBahasa, pilihBahasa } from './bahasa.js'
 import { tataLetak } from './tata-letak.js'
 
 const $ = (s) => document.querySelector(s)
@@ -6,7 +6,18 @@ const badan = document.body
 const panel = $('#panel')
 const daftar = $('#daftar')
 const kanvas = $('#kanvas')
-const halaman = tempat.filter((t) => t.jenis !== 'pintasan')
+const ingatan = {
+  baca() { try { return localStorage.getItem('bahasa') } catch { return null } },
+  tulis(b) { try { localStorage.setItem('bahasa', b) } catch { /* diblokir browser */ } },
+}
+let bahasa, T, profil, tempat, halaman
+function muatBahasa(b) {
+  bahasa = b
+  T = teks[b]
+  ;({ profil, tempat } = isiBahasa(b))
+  halaman = tempat.filter((t) => t.jenis !== 'pintasan')
+}
+muatBahasa(pilihBahasa(location.search, ingatan.baca(), navigator.languages ?? [navigator.language]))
 const kurangiGerak = matchMedia('(prefers-reduced-motion: reduce)')
 
 let dunia = null
@@ -23,7 +34,7 @@ function el(tag, atribut = {}, ...anak) {
 
 function tautan(l) {
   const isi = [el('strong', {}, l.label), l.nilai && el('span', {}, l.nilai)]
-  if (l.contoh) return el('div', {}, ...isi, el('em', {}, 'Contoh'))
+  if (l.contoh) return el('div', {}, ...isi, el('em', {}, T.contoh))
   const luar = l.href.startsWith('https:') ? { target: '_blank', rel: 'noopener' } : {}
   const unduh = /^[a-z]+:/.test(l.href) ? {} : { download: '' }
   return el('a', { href: l.href, ...luar, ...unduh }, ...isi)
@@ -33,14 +44,14 @@ function isi(t, atribut = {}, atributJudul = {}) {
   return el('article', { class: `isi ${t.jenis}`, ...atribut },
     el('h2', atributJudul, t.judul),
     el('p', { class: 'ringkas' }, t.ringkas),
-    t.gambar && el('div', { class: 'galeri', tabindex: 0, role: 'group', 'aria-label': `Gambar ${t.judul}` },
+    t.gambar && el('div', { class: 'galeri', tabindex: 0, role: 'group', 'aria-label': `${T.gambar} ${t.judul}` },
       ...t.gambar.map((g) => el('img', { src: g.src, alt: g.alt, width: g.w, height: g.h, loading: 'lazy' }))),
     el('p', {}, t.uraian),
-    t.fitur && el('section', {}, el('h3', {}, 'Yang bisa dilakukan'), el('ul', {}, ...t.fitur.map((f) => el('li', {}, f)))),
-    t.teknologi && el('section', {}, el('h3', {}, 'Dibuat dengan'), el('p', {}, t.teknologi.join(', '))),
+    t.fitur && el('section', {}, el('h3', {}, T.fitur), el('ul', {}, ...t.fitur.map((f) => el('li', {}, f)))),
+    t.teknologi && el('section', {}, el('h3', {}, T.teknologi), el('p', {}, t.teknologi.join(', '))),
     t.keahlian && el('dl', {}, ...t.keahlian.map((k) => el('div', {}, el('dt', {}, k.nama), el('dd', {}, k.isi)))),
     t.tautan?.length && el('div', { class: 'tautan' }, ...t.tautan.map(tautan)),
-    t.catatan && el('p', { class: 'catatan' }, t.catatan),
+    t.catatan && el('p', { class: 'catatan' }, [t.catatan, T.catatanGambar].filter(Boolean).join(' ')),
   )
 }
 
@@ -60,6 +71,14 @@ function ikutiAlamat() {
 function bukaPanel(t) {
   if (!terbuka) asalFokus = document.activeElement
   terbuka = t
+  isiPanel(t)
+  panel.hidden = false
+  panel.scrollTop = 0
+  badan.classList.add('panel-buka')
+  panel.focus({ preventScroll: true })
+}
+
+function isiPanel(t) {
   $('#isi-panel').replaceChildren(isi(t, {}, { id: 'judul-panel' }))
   const i = halaman.indexOf(t)
   for (const [id, geser] of [['#sebelum', -1], ['#sesudah', 1]]) {
@@ -67,10 +86,6 @@ function bukaPanel(t) {
     $(id).href = `#${n.id}`
     $(id).textContent = geser < 0 ? `← ${n.label}` : `${n.label} →`
   }
-  panel.hidden = false
-  panel.scrollTop = 0
-  badan.classList.add('panel-buka')
-  panel.focus({ preventScroll: true })
 }
 
 function tutupPanel() {
@@ -89,7 +104,7 @@ function aturDaftar(nyala) {
   badan.classList.toggle('mode-daftar', nyala)
   daftar.hidden = !nyala
   $('#dunia').hidden = nyala
-  $('#tombol-daftar').textContent = nyala ? 'Pulau' : 'Daftar'
+  tulisTombol()
   $('#tombol-daftar').setAttribute('aria-pressed', nyala)
   dunia?.aktif(!nyala)
   ikutiAlamat()
@@ -97,7 +112,7 @@ function aturDaftar(nyala) {
 
 function aturMalam(nyala) {
   document.documentElement.classList.toggle('malam', nyala)
-  $('#tombol-malam').textContent = nyala ? 'Siang' : 'Malam'
+  tulisTombol()
   $('#tombol-malam').setAttribute('aria-pressed', nyala)
   $('meta[name=theme-color]').content = nyala ? '#0a1a30' : '#6fbcd6'
   dunia?.malam(nyala)
@@ -110,17 +125,51 @@ function geserPandang() {
   return sempit ? { x: 0, y: innerHeight * 0.13 } : { x: -innerWidth * 0.15, y: 0 }
 }
 
-$('.pembuka h1').textContent = profil.nama
-$('.pembuka p').textContent = profil.pembuka
-for (const a of document.querySelectorAll('[data-karya]')) a.href = `#${halaman.find((t) => t.jenis === 'proyek').id}`
-daftar.append(
-  el('div', {}, el('h1', {}, profil.nama), el('p', { class: 'buka' }, profil.pembuka.split('. ')[0] + '.')),
-  ...halaman.map((t) => isi(t, { id: `daftar-${t.id}`, tabindex: -1 })),
-)
+function tulisTombol() {
+  $('#tombol-malam').textContent = document.documentElement.classList.contains('malam') ? T.siang : T.malam
+  $('#tombol-daftar').textContent = modeDaftar ? T.pulau : T.daftar
+}
+
+function tulisHalaman() {
+  document.documentElement.lang = bahasa
+  document.title = T.judulHalaman
+  $('meta[name=description]').content = T.deskripsi
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = T[e.dataset.t]
+  for (const e of document.querySelectorAll('[data-t-aria]')) e.setAttribute('aria-label', T[e.dataset.tAria])
+  const lain = bahasa === 'en' ? ['id', 'ID', 'Ganti ke bahasa Indonesia'] : ['en', 'EN', 'Switch to English']
+  const tombol = $('#tombol-bahasa')
+  tombol.lang = lain[0]
+  tombol.textContent = lain[1]
+  tombol.setAttribute('aria-label', lain[2])
+  tombol.title = lain[2]
+  tulisTombol()
+  $('.pembuka h1').textContent = profil.nama
+  $('.pembuka p').textContent = profil.pembuka
+  for (const a of document.querySelectorAll('[data-karya]')) a.href = `#${halaman.find((t) => t.jenis === 'proyek').id}`
+  daftar.replaceChildren(
+    el('div', {}, el('h1', {}, profil.nama), el('p', { class: 'buka' }, profil.pembuka.split('. ')[0] + '.')),
+    ...halaman.map((t) => isi(t, { id: `daftar-${t.id}`, tabindex: -1 })),
+  )
+}
+
+// Mengganti teks di tempat: pulau, panel, dan posisi baca tidak dimuat ulang.
+function gantiBahasa(b) {
+  muatBahasa(b)
+  ingatan.tulis(b)
+  const alamat = new URL(location.href)
+  alamat.searchParams.set('lang', b)
+  history.replaceState(null, '', alamat)
+  tulisHalaman()
+  if (terbuka) { terbuka = halaman.find((t) => t.id === terbuka.id); isiPanel(terbuka) }
+  dunia?.tulisLabel(tempat)
+}
+
+tulisHalaman()
 
 $('#tutup').onclick = () => keHalaman('')
 $('.nama').onclick = (e) => { e.preventDefault(); keHalaman(''); if (modeDaftar) scrollTo(0, 0) }
 $('#tombol-malam').onclick = () => aturMalam(!document.documentElement.classList.contains('malam'))
+$('#tombol-bahasa').onclick = () => gantiBahasa(bahasa === 'en' ? 'id' : 'en')
 $('#tombol-daftar').onclick = () => aturDaftar(!modeDaftar)
 addEventListener('hashchange', ikutiAlamat)
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && terbuka) keHalaman('') })
