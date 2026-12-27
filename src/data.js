@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'tokobug', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -173,6 +173,36 @@ export const tempat = [
     tautan: [
       { label: 'Coba situsnya', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/Antre/' },
       { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/Antre' },
+    ],
+  },
+  {
+    id: 'bughunt',
+    jenis: 'proyek',
+    bangunan: 'tokobug',
+    sudut: -150,
+    hadap: -175,
+    label: 'Bug Hunt',
+    judul: 'Bug Hunt',
+    ringkas: 'Game menguji toko online yang sengaja dibuat rusak. Ada sepuluh bug.',
+    uraian:
+      'Pemain belanja seperti biasa, menyorot bagian yang salah dengan senter, lalu menyusun laporan bug. Game menjalankan ulang langkah yang dilaporkan di toko baru. Kalau bug-nya muncul lagi, ia masuk ke toples.',
+    fitur: [
+      'Sepuluh bug dalam tiga tingkat, dari salah ketik sampai kupon yang terbawa ke pesanan berikutnya',
+      'Laporan dinilai dari bagian yang salah, aturan yang dilanggar, dan langkah untuk mengulangnya',
+      'Tes otomatis membuktikan tiap bug melanggar aturan toko dan bisa dimunculkan',
+      'Dua bahasa, dan bisa dimainkan dengan tetikus, sentuhan, atau papan ketik',
+    ],
+    teknologi: ['React', 'TypeScript', 'Vitest', 'Playwright'],
+    catatan: 'Toko, barang, dan pesanannya contoh. Kemajuan hanya tersimpan di browser.',
+    gambar: [
+      { src: 'proyek/bughunt/senter.jpg', alt: 'Toko Rimba dalam gelap, senter menyorot baris potongan, dan tiga bug ada di toples', w: 1440, h: 900 },
+      { src: 'proyek/bughunt/laporan.jpg', alt: 'Formulir laporan bug dengan pilihan kejadian, langkah, dan aturan toko', w: 1440, h: 900 },
+      { src: 'proyek/bughunt/beranda.jpg', alt: 'Halaman awal Bug Hunt dengan lima bug berwarna di atas judul', w: 1440, h: 900 },
+      { src: 'proyek/bughunt/ponsel.jpg', alt: 'Tiga tampilan di HP: toko, senter, dan formulir laporan', w: 1440, h: 900 },
+    ],
+    tautan: [
+      { label: 'Mainkan', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/BugHunt/' },
+      { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/BugHunt' },
     ],
   },
   {

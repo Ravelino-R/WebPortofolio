@@ -574,6 +574,83 @@ function barbershop() {
   })
 }
 
+// Toko Bug Hunt: bug keluar dari pintu, berhenti disorot senter, lalu melompat ke toples.
+function tokobug() {
+  const ungu = '#651cad', muda = '#a062e2', pucat = '#f0e6ff', koral = '#ff798d', tinta = '#25084a', putih = '#ffffff'
+  const g = grup(
+    kotak(3.4, 0.14, 2.7, pucat, 0, 0, 0),
+    kotak(1.6, 1.3, 1.3, putih, -0.75, 0.14, -0.55),
+    kotak(1.8, 0.16, 1.5, ungu, -0.75, 1.44, -0.55),
+    kotak(1.64, 0.18, 1.34, muda, -0.75, 0.14, -0.55),
+    // jendela dan pintu
+    kotak(0.6, 0.55, 0.06, kaca, -1.12, 0.52, 0.1),
+    kotak(0.7, 0.06, 0.12, ungu, -1.12, 0.46, 0.11),
+    kotak(0.5, 0.86, 0.05, tinta, -0.4, 0.14, 0.09),
+    // dasar toples
+    tabung(0.66, 0.7, 0.08, ungu, 0.9, 0.14, 0.1, 20),
+    // kaki senter
+    tabung(0.05, 0.16, 0.2, tinta, -1.38, 0.14, 1.02),
+  )
+  for (let i = 0; i < 6; i++) { // tenda bergaris
+    const o = kotak(0.27, 0.05, 0.45, i % 2 ? putih : koral, -1.425 + i * 0.27, 1.18, 0.28)
+    o.rotation.x = 0.45
+    g.add(o)
+  }
+  // papan nama yang miring, karena tokonya memang rusak
+  const papan = grup(kotak(1.05, 0.6, 0.12, koral, 0, 0, 0), kotak(0.1, 0.24, 0.05, tinta, 0, 0.27, 0.06), kotak(0.1, 0.09, 0.05, tinta, 0, 0.11, 0.06))
+  papan.position.set(-0.75, 1.66, -0.1)
+  papan.rotation.z = -0.2
+  g.add(papan)
+  // senter rebah, menghadap titik sorot
+  for (const [r1, r2, p, warna, x] of [[0.09, 0.09, 0.42, tinta, -1.4], [0.15, 0.09, 0.14, koral, -1.12], [0.13, 0.13, 0.03, lampu, -1.04]]) {
+    g.add(jala(new THREE.CylinderGeometry(r1, r2, p, 12).rotateZ(-Math.PI / 2), warna, x, 0.42, 1.02))
+  }
+
+  const bening = (warna, opacity) => new THREE.MeshStandardMaterial({ color: warna, transparent: true, opacity, depthWrite: false, roughness: 0.1 })
+  const toples = jala(new THREE.CylinderGeometry(0.62, 0.62, 1.4, 24, 1, true), bening('#d9c4ff', 0.35), 0.9, 0.92, 0.1)
+  const cahaya = jala(new THREE.ConeGeometry(0.32, 0.9, 16, 1, true).rotateZ(Math.PI / 2), bening('#ffe27a', 0.55), -0.58, 0.38, 1.02)
+  cahaya.material.emissive.set('#ffd34d')
+  cahaya.material.emissiveIntensity = 0.6
+  toples.castShadow = cahaya.castShadow = false
+  const tutup = gabung(grup(tabung(0.68, 0.68, 0.2, ungu, 0, 0, 0, 20), tabung(0.6, 0.66, 0.06, muda, 0, 0.2, 0, 20)))
+
+  const bug = [koral, '#35d39b', '#ffb04d', '#49b8f0', '#dc5fc3'].map((warna) => gabung(grup(
+    jala(new THREE.IcosahedronGeometry(0.19, 1).scale(1, 0.8, 1.2), warna, 0, 0.19, 0),
+    ...[-0.13, 0, 0.13].map((z) => kotak(0.56, 0.035, 0.04, tinta, 0, 0.1, z)),
+    ...[-0.085, 0.085].flatMap((x) => [
+      jala(new THREE.IcosahedronGeometry(0.08, 1), putih, x, 0.29, 0.15),
+      jala(new THREE.IcosahedronGeometry(0.04, 1), tinta, x, 0.3, 0.215),
+    ]),
+  )))
+  const PINTU = [-0.4, 0.2], SOROT = [-0.3, 1.02], halus = (u) => u * u * (3 - 2 * u), jepit = (u) => Math.min(1, Math.max(0, u))
+  return hidupkan(g, [toples, cahaya, tutup, ...bug], (t) => {
+    t = Math.max(0, t)
+    const giliran = Math.floor(t / 5), u = (t % 5) / 5
+    const lompat = jepit((u - 0.7) / 0.25)
+    cahaya.scale.setScalar(Math.max(0.01, jepit((u - 0.35) / 0.06) * jepit((0.74 - u) / 0.04)))
+    const buka = Math.sin(lompat * Math.PI)
+    tutup.position.set(0.9 + buka * 0.3, 1.62 + buka * 0.65, 0.1)
+    tutup.rotation.z = -buka * 0.5
+    bug.forEach((b, i) => {
+      const lama = (((giliran - i) % 5) + 5) % 5 // 0: keluar toko, 1 sampai 3: di toples, 4: hilang, menunggu giliran
+      const a = t * 0.5 + i * 1.257
+      // yang baru masuk ada di atas, lalu turun pelan-pelan supaya tidak bertumpuk
+      const dalam = [0.9 + Math.sin(a) * 0.32, lama ? 1.21 - (lama + u) * 0.27 : 0.94, 0.1 + Math.cos(a) * 0.32]
+      if (lama) {
+        b.position.set(...dalam)
+        b.rotation.set(0, a + Math.PI / 2, 0)
+        b.scale.setScalar(lama < 4 ? 0.8 : Math.max(0.01, 0.8 - u * 5))
+        return
+      }
+      const jalan = halus(jepit(u / 0.4)), l = halus(lompat), kaget = u > 0.4 && !lompat ? Math.abs(Math.sin(t * 9)) * 0.06 : 0
+      const x = PINTU[0] + (SOROT[0] - PINTU[0]) * jalan, z = PINTU[1] + (SOROT[1] - PINTU[1]) * jalan
+      b.position.set(x + (dalam[0] - x) * l, 0.14 + kaget + (dalam[1] - 0.14) * l + Math.sin(lompat * Math.PI) * 1.75, z + (dalam[2] - z) * l)
+      b.rotation.set(0, u < 0.4 ? Math.sin(t * 14) * 0.12 : (a + Math.PI / 2) * l, 0)
+      b.scale.setScalar(Math.max(0.01, jepit(u * 8) - 0.2 * l))
+    })
+  })
+}
+
 const ATAS = new THREE.Vector3(0, 1, 0)
 
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
@@ -600,7 +677,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 13.6

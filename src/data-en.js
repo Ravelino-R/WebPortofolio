@@ -9,6 +9,7 @@ export const profilEn = {
 // Teks tombol dan tautan di data.js -> bahasa Inggris
 export const tautanEn = {
   'Coba situsnya': 'Try it live',
+  Mainkan: 'Play',
   'Lihat kode': 'View code',
   'Profil GitHub': 'GitHub profile',
   'Unduh CV': 'Download CV',
@@ -136,6 +137,26 @@ export const tempatEn = {
       'Barber screen with two chairs, the waiting list, and a QR code for customers',
       'Waiting room TV with the called number in yellow',
       'Three phone views: pulling a ticket, waiting, and being called',
+    ],
+  },
+  bughunt: {
+    label: 'Bug Hunt',
+    judul: 'Bug Hunt',
+    ringkas: 'A game about testing an online shop that is broken on purpose. It hides ten bugs.',
+    uraian:
+      'Players shop as usual, light up the part that is wrong with a torch, then put together a bug report. The game replays the reported steps in a fresh shop. If the bug shows up again, it goes into the jar.',
+    fitur: [
+      'Ten bugs across three levels, from a typo to a coupon that carries over into the next order',
+      'Reports are judged on the faulty part, the broken rule, and the steps to reproduce it',
+      'Automated tests prove that each bug breaks a shop rule and can be triggered',
+      'Two languages, playable by mouse, touch, or keyboard',
+    ],
+    catatan: 'The shop, items, and orders are samples. Progress is stored only in the browser.',
+    alt: [
+      'The Toko Rimba shop in the dark, with the torch on the discount row and three bugs in the jar',
+      'Bug report form with choices for what happened, the steps, and the shop rule',
+      'Bug Hunt start page with five colourful bugs above the title',
+      'Three phone views: the shop, the torch, and the report form',
     ],
   },
   tentang: {
