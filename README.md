@@ -27,7 +27,7 @@ Semua teks, gambar, kontak, dan proyek ada di `src/data.js`. Terjemahan Inggrisn
 
 **Pratinjau saat tautan dibagikan:** gambarnya `public/pratinjau-id.jpg` dan `public/pratinjau-en.jpg` (1200 x 630, di bawah 300 KB), teksnya di `src/bahasa.js`, dan alamat situsnya di `vite.config.js`.
 
-**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri, atau hilang kalau petaknya habis. Sekarang semua petak sudah terisi, jadi proyek berikutnya perlu petak tambahan di `src/tata-letak.js`; `npm test` memberi tahu kalau penuh.
+**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri, atau hilang kalau petaknya habis. Pulau punya 15 petak dan masih muat 4 proyek lagi; `npm test` memberi tahu kalau penuh.
 
 **Kontak dan CV:** ubah `nilai` dan `href` di blok `kontak`. Untuk memperbarui CV, timpa `public/Ravelino_Radissey_CV.pdf`. Tautan yang belum siap bisa diberi `contoh: true` supaya tidak bisa diklik.
 

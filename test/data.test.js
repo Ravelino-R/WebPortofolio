@@ -118,11 +118,11 @@ test('tiap bangunan proyek punya animasi yang tidak pernah rusak', () => {
 })
 
 test('proyek baru mendapat petak sendiri, lahan mengalah saat pulau penuh', () => {
-  const tetap = [{ id: 'kontak', sudut: 0 }, { id: 'tentang', sudut: 150 }]
+  const tetap = [{ id: 'kontak', sudut: 0 }, { id: 'tentang', sudut: 144 }]
   const lahan = { id: 'lahan', jenis: 'pintasan' }
   const proyek = (n) => Array.from({ length: n }, (_, i) => ({ id: `p${i}`, jenis: 'proyek' }))
-  const penuh = tataLetak([...tetap, ...proyek(9), lahan])
-  assert.equal(penuh.length, 11)
-  assert.equal(new Set(penuh.map((t) => t.sudut)).size, 11)
-  assert.throws(() => tataLetak([...tetap, ...proyek(10)]), /Pulau penuh/)
+  const penuh = tataLetak([...tetap, ...proyek(12), lahan])
+  assert.equal(penuh.length, 14)
+  assert.equal(new Set(penuh.map((t) => t.sudut)).size, 14)
+  assert.throws(() => tataLetak([...tetap, ...proyek(13)]), /Pulau penuh/)
 })

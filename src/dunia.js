@@ -1,10 +1,10 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { pembuat, pulau, airTerjun, pohon, palem, tiangLampu, mobil, awan, balon, pulauKecil, burung, layangan, letak, jala, gabung, kaca, lampu } from './bangunan.js'
-import { AIR_TERJUN, selisih } from './tata-letak.js'
+import { AIR_TERJUN, PETAK, LEBAR, selisih } from './tata-letak.js'
 
-const JARAK_BANGUNAN = 10.3
-const JARI_JALAN = 7
+const JARAK_BANGUNAN = 12.5
+const JARI_JALAN = 8.85
 const rad = THREE.MathUtils.degToRad
 const halus = (t) => t * t * (3 - 2 * t)
 
@@ -21,7 +21,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   matahari.position.set(13, 23, 13)
   matahari.castShadow = true
   matahari.shadow.mapSize.setScalar(innerWidth <= 760 ? 1024 : 2048)
-  Object.assign(matahari.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 60 })
+  Object.assign(matahari.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 64 })
   matahari.shadow.normalBias = 0.04
   adegan.add(langit, matahari)
 
@@ -47,7 +47,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     sasaran.push(g)
     const jalan = jala(new THREE.PlaneGeometry(0.8, 1.6).rotateX(-Math.PI / 2), '#e6d2a6')
     jalan.castShadow = false
-    jalan.position.copy(letak(t.sudut, 8.2)).setY(0.02)
+    jalan.position.copy(letak(t.sudut, 10.2)).setY(0.02)
     jalan.rotation.y = rad(t.sudut)
     const cahaya = new THREE.PointLight('#ffb347', 0, 7, 1.6)
     cahaya.position.copy(letak(t.sudut, JARAK_BANGUNAN)).add(letak(hadap, 0.9)).setY(1.7)
@@ -63,16 +63,16 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   }
   // Tanaman mengisi celah antarpetak, dan petak yang belum dipakai menjadi kebun kecil.
   const tanam = (sudut, r, k, i) => taruh(i % 3 === 1 ? palem(k) : pohon(k, i % 2 ? '#4f9650' : '#649f45'), sudut, r, sudut * 7)
-  for (let i = 0; i < 12; i++) {
-    const celah = i * 30 + 15
-    tanam(celah, 12, 1 + (i % 3) * 0.12, i)
-    if (i % 2) taruh(tiangLampu(), celah, 8.1)
-    else tanam(celah, 8.9, 0.7, i + 2)
-    const petak = i * 30
-    if (selisih(petak, AIR_TERJUN) < 15 || tempat.some((t) => selisih(t.sudut, petak) < 20)) continue
-    tanam(petak - 5, 11.2, 1.25, i)
-    tanam(petak + 5, 9.9, 0.95, i + 3)
-    tanam(petak - 4, 8.9, 0.6, 0)
+  for (let i = 0; i < PETAK; i++) {
+    const celah = (i + 0.5) * LEBAR
+    tanam(celah, 14.4, 1 + (i % 3) * 0.12, i)
+    if (i % 2) taruh(tiangLampu(), celah, 9.95)
+    else tanam(celah, 10.8, 0.7, i + 2)
+    const petak = i * LEBAR
+    if (selisih(petak, AIR_TERJUN) < LEBAR / 2 || tempat.some((t) => selisih(t.sudut, petak) < LEBAR / 2)) continue
+    tanam(petak - 5, 13.4, 1.25, i)
+    tanam(petak + 5, 12, 0.95, i + 3)
+    tanam(petak - 4, 10.8, 0.6, 0)
   }
   adegan.add(gabung(hiasan))
 
@@ -95,9 +95,9 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     [pulauKecil('palem'), 26, 2.5, 5.9, 1.2, 0.004, 0.3],
     ...[[34, 4, 3.45, 2.2], [36, 1, 2.9, 2.6], [30, 6, 4.2, 1.7], [32, -6, 3.85, 2.3], [28, 5, 1.7, 1.6], [30, -3, 1.3, 2], [27, -8, 0.3, 1.8], [31, -7, 5.1, 2.2], [35, 5.5, 5.6, 1.8], [37, -9, 2.4, 2.6]]
       .map(([r, y, a, s]) => [awan(), r, y, a, s, 0.015, 0]),
-  ].map(([o, r, y, a, s, laju, ayun]) => { adegan.add(o); return { o, r, y, a, s, laju, ayun } })
+  ].map(([o, r, y, a, s, laju, ayun]) => { adegan.add(o); return { o, r: r + 3, y, a, s, laju, ayun } })
 
-  const kawanan = [[19, 6.5, 0.13, 1, 7], [25, 4.5, -0.1, 3.6, 5]].map(([r, y, laju, a, n]) => {
+  const kawanan = [[22, 6.5, 0.13, 1, 7], [28, 4.5, -0.1, 3.6, 5]].map(([r, y, laju, a, n]) => {
     const g = new THREE.Group()
     for (let i = 0; i < n; i++) {
       const b = burung()
@@ -113,11 +113,11 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   // Layang-layang terikat di tepi pulau
   const layang = [[-75, '#e4483b', '#ffbe3d', 7.5], [105, '#2f6f86', '#ff9d8a', 8.5], [-135, '#ffbe3d', '#2c5d49', 7]].map(([s, w1, w2, y], i) => {
     const o = layangan(w1, w2)
-    const pangkal = letak(s, 12.4)
+    const pangkal = letak(s, 15)
     const tali = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pangkal, pangkal]), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 }))
     tali.frustumCulled = false
     adegan.add(o, tali)
-    return { o, tali, pusat: letak(s, 16.5).setY(y), fase: i * 2.1 }
+    return { o, tali, pusat: letak(s, 19).setY(y), fase: i * 2.1 }
   })
   const tampak = (sudut, arahKamera) => 1 - THREE.MathUtils.smoothstep(Math.cos(sudut - arahKamera), 0.1, 0.5)
   function gerakkanLayang(t, arahKamera) {
@@ -149,7 +149,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   }
   const acak = THREE.MathUtils.randFloatSpread
   const bintang = titik(500, 0.5, '#ffffff', () => new THREE.Vector3().randomDirection().multiplyScalar(130).toArray())
-  const kunang = titik(80, 0.11, '#ffe27a', () => [acak(21), 0.6 + Math.random() * 2.6, acak(21)])
+  const kunang = titik(80, 0.11, '#ffe27a', () => [acak(25), 0.6 + Math.random() * 2.6, acak(25)])
 
   // Klik pohon: kelopak berguguran (siang) atau lentera terbang (malam)
   const JUMLAH = 36
@@ -201,7 +201,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   const geser = { x: 0, y: 0 }
   function pandangan(id) {
     const t = tempat.find((x) => x.id === id)
-    if (!t) return { titik: PUSAT.clone(), bola: new THREE.Spherical(Math.max(43, 36 / kamera.aspect), kamera.aspect < 0.8 ? 0.95 : 1.14, 0.12) }
+    if (!t) return { titik: PUSAT.clone(), bola: new THREE.Spherical(Math.max(49, 42 / kamera.aspect), kamera.aspect < 0.8 ? 0.95 : 1.14, 0.12) }
     const kecil = t.bangunan === 'kotakpos'
     const jarak = (kecil ? 7 : 9.5) * Math.max(1, 0.78 / kamera.aspect)
     return { titik: letak(t.sudut, JARAK_BANGUNAN).setY(kecil ? 1.1 : 1), bola: new THREE.Spherical(jarak, 1.12, rad(t.hadap ?? t.sudut) + 0.35) }
@@ -214,7 +214,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   function fokus(id, langsung = false) {
     fokusId = id
     const ke = pandangan(id)
-    kendali.minDistance = id ? 5 : 20
+    kendali.minDistance = id ? 5 : 23
     kendali.maxDistance = id ? ke.bola.radius * 1.5 : ke.bola.radius * 1.35
     kendali.autoRotate = false
     if (!gerak()) { terbang = null; pasang(ke.titik, ke.bola); kendali.update(); return }

@@ -1,7 +1,9 @@
-// Pulau punya 12 petak, tiap 30 derajat. Petak di 90 derajat dipakai air terjun.
-export const AIR_TERJUN = 90
-export const JARAK_MIN = 28
-const URUTAN = [-30, 30, -60, 60, -90, 120, -120, 150, -150, 180, 0]
+// Pulau punya 15 petak, tiap 24 derajat. Petak di 96 derajat dipakai air terjun.
+export const PETAK = 15
+export const LEBAR = 360 / PETAK
+export const AIR_TERJUN = 96
+export const JARAK_MIN = LEBAR - 2
+const URUTAN = [-24, 24, -48, 48, -72, 72, -96, 120, -120, 144, -144, -168, 168, 0]
 
 export const selisih = (a, b) => Math.abs(((((a - b + 180) % 360) + 360) % 360) - 180)
 

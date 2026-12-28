@@ -753,8 +753,8 @@ export function gabung(g, kecuali = []) {
 export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug, tokoramai }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
-const JARI = 13.6
-export const tepi = (a) => JARI + 0.45 * Math.sin(3 * a + 1) + 0.3 * Math.sin(5 * a)
+const JARI = 16.4
+export const tepi = (a) => JARI + 0.5 * Math.sin(3 * a + 1) + 0.35 * Math.sin(5 * a)
 export const letak = (derajat, r) => {
   const a = THREE.MathUtils.degToRad(derajat)
   return new THREE.Vector3(Math.sin(a) * r, 0, Math.cos(a) * r)
@@ -776,17 +776,17 @@ function lapisan(profil, warna, kasar) {
 
 export function pulau() {
   const g = grup(
-    lapisan([[13.35, -0.8], [13.6, -0.45], [13.5, -0.08], [13.3, 0], [0, 0]], '#7dbb5e', 0),
-    lapisan([[0, -10.5], [1.2, -9.2], [3.4, -7.1], [6.6, -5], [9.9, -2.9], [12.5, -1.4], [13, -0.5]], '#8a6650', 0.09),
+    lapisan([[16.15, -0.8], [16.4, -0.45], [16.3, -0.08], [16.1, 0], [0, 0]], '#7dbb5e', 0),
+    lapisan([[0, -12], [1.4, -10.5], [4.1, -8.1], [8, -5.7], [11.9, -3.2], [15.1, -1.4], [15.8, -0.5]], '#8a6650', 0.09),
   )
   const datar = (geo, warna, y) => {
     const m = jala(geo.rotateX(-Math.PI / 2), warna, 0, y, 0)
     m.castShadow = false
     return m
   }
-  g.add(datar(new THREE.RingGeometry(6.35, 7.65, 72), '#e6d2a6', 0.025))
+  g.add(datar(new THREE.RingGeometry(8.2, 9.5, 84), '#e6d2a6', 0.025))
   // bukit sawah berundak di tengah
-  const undak = [[5.3, '#8fc65f'], [4.3, '#a8cf5c'], [3.3, '#8fc65f'], [2.3, '#6fae5a']]
+  const undak = [[6.9, '#8fc65f'], [5.6, '#a8cf5c'], [4.3, '#8fc65f'], [3, '#6fae5a']]
   undak.forEach(([jari, hijau], i) => {
     const y = i * 0.32
     g.add(tabung(jari, jari + 0.12, 0.32, '#a57c52', 0, y, 0, 18))
@@ -808,7 +808,7 @@ export function pulau() {
   }
   besar.userData.id = 'pohon'
   besar.position.y = 1.28
-  besar.scale.setScalar(1.15)
+  besar.scale.setScalar(1.35)
   g.add(besar)
   gabung(besar)
   return gabung(g, [besar])
