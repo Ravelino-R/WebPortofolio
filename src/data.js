@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'tokobug', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'tokobug', 'tokoramai', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 90 = kanan (air terjun), -90 = kiri, 180 = belakang.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -203,6 +203,36 @@ export const tempat = [
     tautan: [
       { label: 'Mainkan', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/BugHunt/' },
       { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/BugHunt' },
+    ],
+  },
+  {
+    id: 'flashcrowd',
+    jenis: 'proyek',
+    bangunan: 'tokoramai',
+    sudut: 180,
+    hadap: 145,
+    label: 'Flash Crowd',
+    judul: 'Flash Crowd',
+    ringkas: 'Game menyelamatkan toko online yang tumbang saat flash sale. Ada lima tantangan.',
+    uraian:
+      'Ribuan pembeli datang bersamaan. Pemain mencari bagian yang kewalahan, memasang perbaikan sesuai anggaran, lalu membuka toko lagi. Kerumunan yang sama diputar berdampingan, jadi terlihat apakah perbaikannya menolong atau malah memperparah.',
+    fitur: [
+      'Lima tantangan, dari server yang kurang sampai database yang terganggu',
+      'Tiap pembeli dihitung satu per satu, dan hasilnya dicocokkan dengan rumus antrean',
+      'Jalan depan toko yang hidup: antrean maju, dan orang, toko, serta kendaraannya bisa diklik',
+      'Dua bahasa, bisa dimainkan dengan papan ketik, dan gerakannya bisa dimatikan',
+    ],
+    teknologi: ['React', 'TypeScript', 'Canvas', 'Vitest', 'Playwright'],
+    catatan: 'Toko dan pembelinya simulasi, bukan data nyata. Kemajuan hanya tersimpan di browser.',
+    gambar: [
+      { src: 'proyek/flashcrowd/banding.jpg', alt: 'Dua toko dengan kerumunan yang sama: empat server masih penuh sesak, tiga server dengan cache lancar', w: 1440, h: 900 },
+      { src: 'proyek/flashcrowd/hasil.jpg', alt: 'Hasil percobaan dengan tulisan Toko selamat, tabel perbandingan, dan grafik pembeli tiap detik', w: 1440, h: 900 },
+      { src: 'proyek/flashcrowd/beranda.jpg', alt: 'Halaman awal Flash Crowd dengan orang mengantre di depan toko dan kendaraan di jalan', w: 1440, h: 900 },
+      { src: 'proyek/flashcrowd/ponsel.jpg', alt: 'Tiga tampilan di HP: halaman awal, toko yang penuh, dan hasil', w: 1440, h: 900 },
+    ],
+    tautan: [
+      { label: 'Mainkan', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/FlashCrowd/' },
+      { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/FlashCrowd' },
     ],
   },
   {

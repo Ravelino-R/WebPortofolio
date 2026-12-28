@@ -651,6 +651,79 @@ function tokobug() {
   })
 }
 
+// Toko Flash Crowd: antrean berkelok maju ke loket, kardus keluar dari gudang, lalu pembeli pulang membawa belanjaan.
+function tokoramai() {
+  const biru = '#4a9dff', kuning = '#ffb703', merah = '#d31f26', tinta = '#0b2340', krem = '#fff4dc', putih = '#ffffff'
+  const g = grup(
+    kotak(3.4, 0.14, 2.7, '#bcc6d2', 0, 0, 0),
+    // loket: tiga dinding, meja, dan papan nama
+    kotak(1.5, 1.2, 0.1, krem, -0.75, 0.14, -0.95),
+    kotak(0.1, 1.2, 1, krem, -1.45, 0.14, -0.5),
+    kotak(0.1, 1.2, 1, krem, -0.05, 0.14, -0.5),
+    kotak(1.3, 0.4, 0.22, biru, -0.75, 0.14, -0.05),
+    kotak(1.4, 0.05, 0.3, tinta, -0.75, 0.54, -0.05),
+    kotak(1.66, 0.14, 1.2, tinta, -0.75, 1.34, -0.5),
+    kotak(1, 0.09, 0.05, lampu, -0.75, 1.24, -0.3),
+    // gudang database dengan rak, pintu, dan cerobong
+    kotak(1.4, 1.5, 1.5, kuning, 0.88, 0.14, -0.5),
+    atapPelana(1.64, 0.5, 1.66, tinta, 0.88, 1.64, -0.5),
+    kotak(0.2, 0.62, 0.2, '#51606e', 1.25, 1.7, -0.85),
+    kotak(0.5, 0.5, 0.04, tinta, 0.88, 0.14, 0.26),
+  )
+  for (let i = 0; i < 6; i++) { // tenda bergaris
+    const o = kotak(0.27, 0.05, 0.42, i % 2 ? putih : merah, -1.425 + i * 0.27, 1.2, 0.22)
+    o.rotation.x = 0.45
+    g.add(o)
+  }
+  for (let i = 0; i < 6; i++) g.add(kotak(0.3, 0.24, 0.05, i % 4 ? kaca : merah, 0.48 + (i % 3) * 0.4, i < 3 ? 1.22 : 0.86, 0.255))
+
+  const petir = new THREE.Shape([[0.08, 0.36], [-0.2, -0.06], [-0.03, -0.06], [-0.1, -0.36], [0.2, 0.08], [0.03, 0.08]].map(([x, y]) => new THREE.Vector2(x, y)))
+  const papan = gabung(grup(
+    kotak(0.8, 0.9, 0.1, merah, 0, -0.45, 0),
+    jala(new THREE.ExtrudeGeometry(petir, { depth: 0.05, bevelEnabled: false }), new THREE.MeshStandardMaterial({ color: '#ffd84a', emissive: '#ffd84a', emissiveIntensity: 0.6 }), 0, 0, 0.05),
+  ))
+
+  // Jalur berkelok: datang, mengantre, sampai di loket (titik ke-6), lalu pulang ke kanan.
+  const JALUR = [[0.1, 1.12], [-0.42, 1.12], [-0.88, 1.12], [-1.36, 1.08], [-1.4, 0.68], [-1.06, 0.45], [-0.62, 0.42], [0.35, 0.66], [1.5, 0.72]]
+  const LOKET = 6, RUAS = JALUR.length - 1, halus = (u) => u * u * (3 - 2 * u), jepit = (u) => Math.min(1, Math.max(0, u))
+  const orang = [kuning, '#ff8f7d', putih, '#8a5bc4', '#35b88a', merah, '#2f6fd0', '#ff9f5a'].map((baju, i) => gabung(grup(
+    tabung(0.09, 0.14, 0.34, baju, 0, 0, 0, 8),
+    jala(new THREE.IcosahedronGeometry(0.115, 1), i % 3 ? '#e8b48c' : '#a86f4b', 0, 0.43, 0),
+    jala(new THREE.IcosahedronGeometry(0.12, 1).scale(1, 0.7, 1), i % 4 === 2 ? merah : '#2e211b', 0, 0.49, -0.025),
+  )))
+  const tas = [0, 1].map(() => gabung(grup(kotak(0.15, 0.17, 0.09, '#0c7a55', 0, 0, 0), kotak(0.08, 0.05, 0.02, tinta, 0, 0.17, 0))))
+  const kardus = gabung(grup(kotak(0.22, 0.18, 0.2, '#b9742f', 0, 0, 0), kotak(0.05, 0.185, 0.205, '#e8c38a', 0, 0, 0)))
+  const asap = [0, 1, 2].map(() => jala(new THREE.IcosahedronGeometry(0.15, 1), putih))
+
+  return hidupkan(g, [papan, kardus, ...tas, ...orang, ...asap], (t) => {
+    t = Math.max(0, t)
+    const giliran = Math.floor(t / 2.2), u = (t % 2.2) / 2.2, maju = halus(jepit(u / 0.65))
+    papan.position.set(-0.75, 1.98 + Math.sin(t * 2) * 0.03, -0.35)
+    papan.rotation.y = Math.sin(t * 1.3) * 0.22
+    orang.forEach((o, i) => {
+      const ruas = (giliran + i) % RUAS, a = JALUR[ruas], b = JALUR[ruas + 1]
+      const x = a[0] + (b[0] - a[0]) * maju, z = a[1] + (b[1] - a[1]) * maju, y = 0.14 + Math.abs(Math.sin(maju * Math.PI * 3)) * 0.06
+      const besar = Math.max(0.01, ruas === 0 ? jepit(maju * 3) : ruas === RUAS - 1 ? jepit((1 - maju) * 4) : 1)
+      o.position.set(x, y, z)
+      o.scale.setScalar(besar)
+      const bawa = tas[ruas - LOKET] // setelah loket, tiap orang membawa belanjaan
+      if (!bawa) return
+      bawa.position.set(x + 0.17, y + 0.06, z + 0.06)
+      bawa.scale.setScalar(besar)
+    })
+    // kardus meluncur dari pintu gudang ke meja loket, siap untuk pembeli berikutnya
+    const kirim = halus(jepit((u - 0.45) / 0.45))
+    kardus.position.set(0.88 - 1.3 * kirim, 0.14 + 0.45 * kirim + Math.sin(kirim * Math.PI) * 0.35, 0.34 - 0.36 * kirim)
+    kardus.scale.setScalar(Math.max(0.01, u < 0.45 ? jepit(1 - u * 8) : jepit((u - 0.45) * 12)))
+    if (u < 0.45) kardus.position.set(-0.42, 0.59, -0.02) // yang tadi diambil pembeli di loket
+    asap.forEach((o, i) => {
+      const naik = (t * 0.35 + i / 3) % 1
+      o.position.set(1.25 + naik * 0.25, 2.35 + naik * 0.8, -0.85)
+      o.scale.setScalar(Math.max(0.01, Math.sin(naik * Math.PI)))
+    })
+  })
+}
+
 const ATAS = new THREE.Vector3(0, 1, 0)
 
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
@@ -677,7 +750,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug, tokoramai }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 13.6

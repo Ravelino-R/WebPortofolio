@@ -159,6 +159,26 @@ export const tempatEn = {
       'Three phone views: the shop, the torch, and the report form',
     ],
   },
+  flashcrowd: {
+    label: 'Flash Crowd',
+    judul: 'Flash Crowd',
+    ringkas: 'A game about saving an online shop that crashes during a flash sale. It has five challenges.',
+    uraian:
+      'Thousands of shoppers arrive at once. Players find the part that is overwhelmed, install fixes within a budget, then open the shop again. The same crowd is replayed side by side, so it is easy to see whether a fix helped or made things worse.',
+    fitur: [
+      'Five challenges, from too few servers to a database outage',
+      'Every shopper is simulated one by one, and the results are checked against queueing formulas',
+      'A living street in front of the shop: the queue moves, and people, buildings, and traffic can be clicked',
+      'Two languages, playable by keyboard, with motion that can be turned off',
+    ],
+    catatan: 'The shop and its shoppers are simulated, not real data. Progress is stored only in the browser.',
+    alt: [
+      'Two shops facing the same crowd: four servers are still packed, three servers with a cache run smoothly',
+      'Attempt result reading Toko selamat (shop saved), with a comparison table and a chart of shoppers per second',
+      'Flash Crowd start page with people queueing outside the shop and traffic on the road',
+      'Three phone views: the start page, a packed shop, and the result',
+    ],
+  },
   tentang: {
     label: 'About me',
     judul: 'About me',
