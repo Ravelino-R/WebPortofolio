@@ -5,7 +5,7 @@ import { profilEn, tempatEn, tautanEn } from './data-en.js'
 // Kunci yang dipakai index.html lewat data-t (isi teks) dan data-t-aria (aria-label).
 export const teks = {
   id: {
-    judulHalaman: 'Ravelino Radissey, pembuat website',
+    judulHalaman: 'Ravelino Radissey',
     deskripsi: 'Portofolio 3D interaktif Ravelino Radissey. Jelajahi pulau kecil berisi website buatannya.',
     altPratinjau: 'Pulau melayang berisi bangunan kecil, satu untuk tiap proyek Ravelino Radissey',
     menuUtama: 'Menu utama', karya: 'Karya', tentang: 'Tentang', kontak: 'Kontak',
@@ -17,7 +17,7 @@ export const teks = {
     catatanGambar: '',
   },
   en: {
-    judulHalaman: 'Ravelino Radissey, website builder',
+    judulHalaman: 'Ravelino Radissey',
     deskripsi: 'The interactive 3D portfolio of Ravelino Radissey. Explore a small island filled with handmade websites.',
     altPratinjau: 'A floating island with small buildings, one for each project by Ravelino Radissey',
     menuUtama: 'Main menu', karya: 'Work', tentang: 'About', kontak: 'Contact',
