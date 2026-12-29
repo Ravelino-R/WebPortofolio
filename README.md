@@ -27,7 +27,7 @@ Semua teks, gambar, kontak, dan proyek ada di `src/data.js`. Terjemahan Inggrisn
 
 **Pratinjau saat tautan dibagikan:** gambarnya `public/pratinjau-id.jpg` dan `public/pratinjau-en.jpg` (1200 x 630, di bawah 300 KB), teksnya di `src/bahasa.js`, dan alamat situsnya di `vite.config.js`.
 
-**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri, atau hilang kalau petaknya habis. Pulau punya 15 petak dan masih muat 4 proyek lagi; `npm test` memberi tahu kalau penuh. Setelah itu, buat pulau baru, jangan perluas pulau ini.
+**Menambah proyek:** simpan gambar di `public/proyek/nama/`, salin salah satu blok proyek, lalu ganti `id`, teks, dan gambarnya. Hapus baris `sudut` dan `hadap`, lalu pakai `bangunan: 'toko'` dengan `warna` bebas. Bangunan otomatis menempati petak kosong berikutnya dan lahan "Proyek Anda?" bergeser sendiri, atau hilang kalau petaknya habis. Pulau punya 15 petak dan masih muat 3 proyek lagi; `npm test` memberi tahu kalau penuh. Setelah itu, buat pulau baru, jangan perluas pulau ini.
 
 **Kontak dan CV:** ubah `nilai` dan `href` di blok `kontak`. Untuk memperbarui CV, timpa `public/Ravelino_Radissey_CV.pdf`. Tautan yang belum siap bisa diberi `contoh: true` supaya tidak bisa diklik.
 
@@ -39,7 +39,7 @@ Semua teks, gambar, kontak, dan proyek ada di `src/data.js`. Terjemahan Inggrisn
 | `src/data-en.js` | Terjemahan Inggris |
 | `src/bahasa.js` | Teks tombol dan menu dua bahasa, pemilihan bahasa |
 | `src/bangunan.js` | Bentuk pulau, bangunan, pohon, mobil |
-| `src/tata-letak.js` | Pembagian 12 petak di pulau |
+| `src/tata-letak.js` | Pembagian 15 petak di pulau |
 | `src/dunia.js` | Kamera, cahaya, siang dan malam, isi langit, klik |
 | `src/main.js` | Menu, panel, tampilan daftar |
 | `src/style.css` | Warna dan tata letak |

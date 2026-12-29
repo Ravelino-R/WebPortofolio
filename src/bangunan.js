@@ -724,6 +724,72 @@ function tokoramai() {
   })
 }
 
+// Klinik Query Clinic: tabung database masuk ke meja periksa, difoto, diberi kapsul, lalu difoto lagi sampai kotaknya padam.
+function klinik() {
+  const gelap = '#2b2522', dinding = '#fffaf0', film = '#0f1c1e', logam = '#c9c4c0', biru = '#3f78b5'
+  const menyala = (warna, kuat) => new THREE.MeshStandardMaterial({ color: warna, emissive: warna, emissiveIntensity: kuat })
+  const terang = menyala('#dff3f8', 0.45), kotakNyala = menyala('#ffffff', 0.9), hijau = menyala('#35c98f', 0.45), KOLOM = 9, BARIS = 5, SEL = 0.17
+  const letak = (k, b) => [(k - (KOLOM - 1) / 2) * SEL - 0.25, 1.02 + b * SEL]
+  const g = grup(
+    kotak(3.4, 0.14, 2.7, '#dfe9ea', 0, 0, 0),
+    kotak(3.1, 2.05, 0.12, dinding, 0, 0.14, -1.1),
+    kotak(0.12, 1.5, 1.1, dinding, -1.5, 0.14, -0.55),
+    kotak(3.3, 0.14, 0.5, gelap, 0, 2.19, -0.98),
+    // kotak lampu dengan satu film yang dijepit
+    kotak(2.1, 1.3, 0.08, gelap, -0.25, 0.76, -1.02),
+    kotak(1.94, 1.14, 0.04, terang, -0.25, 0.84, -0.97),
+    kotak(1.7, 0.98, 0.03, film, -0.25, 0.9, -0.94),
+    kotak(0.1, 0.16, 0.05, logam, -0.75, 1.82, -0.92),
+    kotak(0.1, 0.16, 0.05, logam, 0.25, 1.82, -0.92),
+    // pintu, meja periksa, dan rel alat rontgen
+    kotak(0.5, 1.1, 0.04, kaca, 1.18, 0.14, -1.03),
+    kotak(1.9, 0.12, 0.72, '#f7fbfc', 0, 0.62, 0.4),
+    kotak(1.5, 0.48, 0.4, biru, 0, 0.14, 0.4),
+    kotak(0.3, 0.06, 0.6, '#ffffff', -0.72, 0.74, 0.4),
+    kotak(2.2, 0.06, 0.08, logam, 0, 0.5, 0.82),
+  )
+  for (let k = 0; k < KOLOM; k++) for (let b = 0; b < BARIS; b++) g.add(kotak(0.13, 0.13, 0.02, '#2c4144', ...letak(k, b), -0.92))
+  for (const [k, b] of [[1, 3], [4, 1], [7, 2]]) g.add(kotak(0.13, 0.13, 0.03, kotakNyala, ...letak(k, b), -0.915)) // yang tetap dibaca setelah sembuh
+  const kolom = Array.from({ length: KOLOM }, (_, k) =>
+    gabung(grup(...Array.from({ length: BARIS }, (_, b) => kotak(0.13, 0.13, 0.03, kotakNyala, ...letak(k, b), -0.91)))))
+
+  const papan = gabung(grup(kotak(0.24, 0.72, 0.14, hijau, 0, -0.36, 0), kotak(0.72, 0.24, 0.14, hijau, 0, -0.12, 0)))
+  const pasien = gabung(grup(
+    ...[0, 1, 2].flatMap((i) => [tabung(0.27, 0.27, 0.17, '#e8edf2', 0, i * 0.21, 0, 14), tabung(0.24, 0.24, 0.05, biru, 0, i * 0.21 + 0.165, 0, 14)]),
+    kotak(0.05, 0.07, 0.03, gelap, -0.09, 0.27, 0.26), kotak(0.05, 0.07, 0.03, gelap, 0.09, 0.27, 0.26),
+    kotak(0.24, 0.07, 0.03, '#f0b48c', 0.1, 0.49, 0.245),
+  ))
+  const alat = gabung(grup(
+    kotak(0.1, 1.35, 0.1, logam, 0, 0, 0.42), kotak(0.1, 0.1, 0.5, logam, 0, 1.3, 0.2),
+    kotak(0.34, 0.2, 0.34, gelap, 0, 1.16, 0), kotak(0.2, 0.04, 0.2, terang, 0, 1.12, 0),
+  ))
+  const kapsul = gabung(grup(tabung(0.09, 0.09, 0.14, '#e2422e', 0, 0, 0, 10), tabung(0.09, 0.09, 0.14, '#fff4dc', 0, 0.14, 0, 10)))
+  const ngengat = gabung(grup(kotak(0.03, 0.03, 0.12, gelap, 0, 0, 0), kotak(0.12, 0.015, 0.1, '#9a7350', -0.07, 0.02, 0), kotak(0.12, 0.015, 0.1, '#9a7350', 0.07, 0.02, 0)))
+
+  const PUTARAN = 11, jepit = (u) => Math.min(1, Math.max(0, u)), halus = (u) => u * u * (3 - 2 * u)
+  return hidupkan(g, [papan, pasien, alat, kapsul, ngengat, ...kolom], (t) => {
+    t = Math.max(0, t)
+    const u = t % PUTARAN, bagian = (awal, lama) => halus(jepit((u - awal) / lama))
+    const foto1 = bagian(1.6, 1.6), foto2 = bagian(5.6, 1.6), pulang = bagian(9, 1.3)
+    papan.position.set(1.18, 2.85, -0.98)
+    papan.rotation.y = Math.sin(t * 1.2) * 0.35
+    // sehat: melompat senang, lalu pulang ke kiri
+    const lompat = u > 7.3 && u < 9 ? Math.abs(Math.sin((u - 7.3) * 5.5)) * 0.25 : 0
+    pasien.position.set(1.35 * (1 - bagian(0, 1.3)) - 1.3 * pulang, 0.74 + lompat, 0.4)
+    pasien.rotation.z = u > 1.3 && u < 5 ? Math.sin(t * 9) * 0.05 : 0 // menggigil selama sakit
+    pasien.scale.setScalar(Math.max(0.01, Math.min(jepit(u / 0.4), 1 - pulang)))
+    alat.position.set(-0.95 + 1.9 * (foto1 - foto2), 0.52, 0.42)
+    kapsul.position.set(0, 2.1 - 0.72 * bagian(4, 0.9), 0.4)
+    kapsul.rotation.z = 0.5 + t * 2
+    kapsul.scale.setScalar(Math.max(0.01, Math.min(jepit((u - 3.7) * 4), jepit((5.1 - u) * 5))))
+    // foto pertama menyalakan semua kolom, foto kedua memadamkannya dari arah sebaliknya
+    kolom.forEach((o, k) => o.scale.set(1, 1, foto1 * KOLOM > k + 0.5 && (1 - foto2) * KOLOM > k + 0.5 ? 1 : 0.01))
+    kolom.forEach((o) => { o.position.z = o.scale.z === 1 ? 0 : -1.05 }) // yang padam bersembunyi di dalam dinding
+    ngengat.position.set(-0.25 + Math.sin(t * 0.9) * 1.1, 1.75 + Math.sin(t * 2.3) * 0.35, -0.55 + Math.cos(t * 1.3) * 0.22)
+    ngengat.rotation.set(0.5, t * 0.9, Math.sin(t * 14) * 0.5)
+  })
+}
+
 const ATAS = new THREE.Vector3(0, 1, 0)
 
 // Menyatukan semua jala yang bahannya sama, agar kartu grafis menggambar jauh lebih sedikit objek.
@@ -750,7 +816,7 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
-export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug, tokoramai }
+export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug, tokoramai, klinik }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
 const JARI = 16.4

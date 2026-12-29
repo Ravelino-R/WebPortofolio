@@ -3,7 +3,7 @@ export const PETAK = 15
 export const LEBAR = 360 / PETAK
 export const AIR_TERJUN = 96
 export const JARAK_MIN = LEBAR - 2
-const URUTAN = [-24, 24, -48, 48, -72, 72, -96, 120, -120, 144, -144, -168, 168, 0]
+const URUTAN = [-24, 24, -48, 48, -72, -96, 120, -120, 144, -144, -168, 168, 72, 0] // 72 hampir terakhir: labelnya tertutup label petak 48
 
 export const selisih = (a, b) => Math.abs(((((a - b + 180) % 360) + 360) % 360) - 180)
 

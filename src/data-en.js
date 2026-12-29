@@ -179,6 +179,26 @@ export const tempatEn = {
       'Three phone views: the start page, a packed shop, and the result',
     ],
   },
+  queryclinic: {
+    label: 'Query Clinic',
+    judul: 'Query Clinic',
+    ringkas: 'A game about curing slow SQL queries on real PostgreSQL. It has five patients.',
+    uraian:
+      'Every query gets an X-ray: each square is one block of the table, and the lit ones are being read. Players prescribe a cure, such as an index or a rewritten query, then take a new X-ray. For the first patient, 1,539 blocks drop to 7.',
+    fitur: [
+      'PostgreSQL runs right in the browser, with no server, and players can write their own SQL',
+      'Scored by blocks read, not milliseconds, so it is fair on every device',
+      'A rewritten query must return the same result, also in a second database with different data',
+      'Two languages, playable by keyboard, and respects the reduced motion setting',
+    ],
+    catatan: 'The data is a sample: 100,000 orders generated in the browser. Postgres is a download of about 5.7 MB. Progress is stored only in the browser.',
+    alt: [
+      'Two X-ray films on a lightbox: 1,539 lit blocks before adding an index, 7 blocks after',
+      'The checkout patient is not cured yet: writes are light, but three other queries became slow',
+      'Report with the films of all five patients after they were cured',
+      'Three phone views: the start page, a cured patient, and the prescription choices',
+    ],
+  },
   tentang: {
     label: 'About me',
     judul: 'About me',

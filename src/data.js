@@ -6,7 +6,7 @@ export const profil = {
   pembuka: 'Saya membuat website. Tiap bangunan di pulau ini menyimpan satu karya.',
 }
 
-// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'tokobug', 'tokoramai', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
+// bangunan: 'vila', 'dapur', 'mesin', 'bioskop', 'lapangan', 'barbershop', 'tokobug', 'tokoramai', 'klinik', 'toko' (serbaguna, atur `warna`), 'rumah', 'kotakpos', 'lahan'
 // sudut: boleh dikosongkan, bangunan otomatis menempati petak kosong berikutnya.
 //        Bila diisi: 0 = depan, 96 = kanan (air terjun), -90 = kiri, 180 = belakang. Jarak antarpetak 24 derajat.
 // hadap: arah muka bangunan bila tidak ingin lurus ke luar pulau (boleh dikosongkan).
@@ -233,6 +233,36 @@ export const tempat = [
     tautan: [
       { label: 'Mainkan', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/FlashCrowd/' },
       { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/FlashCrowd' },
+    ],
+  },
+  {
+    id: 'queryclinic',
+    jenis: 'proyek',
+    bangunan: 'klinik',
+    sudut: -72,
+    hadap: -58,
+    label: 'Query Clinic',
+    judul: 'Query Clinic',
+    ringkas: 'Game menyembuhkan query SQL yang lambat, di PostgreSQL sungguhan. Ada lima pasien.',
+    uraian:
+      'Setiap query difoto rontgen: satu kotak adalah satu blok tabel, dan yang menyala sedang dibaca. Pemain memberi resep, misalnya indeks atau query yang ditulis ulang, lalu memotretnya lagi. Di pasien pertama, 1.539 blok turun menjadi 7.',
+    fitur: [
+      'PostgreSQL berjalan langsung di browser, tanpa server, dan SQL-nya bisa ditulis sendiri',
+      'Yang dinilai jumlah blok yang dibaca, bukan milidetik, jadi adil di semua perangkat',
+      'Query yang ditulis ulang harus memberi hasil yang sama, juga di database kedua yang isinya berbeda',
+      'Dua bahasa, bisa dimainkan dengan papan ketik, dan mengikuti pengaturan kurangi gerakan',
+    ],
+    teknologi: ['React', 'TypeScript', 'PostgreSQL', 'PGlite', 'Vitest', 'Playwright'],
+    catatan: 'Datanya contoh: 100.000 pesanan yang dibuat di browser. Postgres-nya diunduh sekitar 5,7 MB. Kemajuan hanya tersimpan di browser.',
+    gambar: [
+      { src: 'proyek/queryclinic/sembuh.jpg', alt: 'Dua film rontgen di kotak lampu: 1.539 blok menyala sebelum diberi indeks, 7 blok sesudahnya', w: 1440, h: 900 },
+      { src: 'proyek/queryclinic/kasir.jpg', alt: 'Pasien kasir belum sembuh: pencatatannya ringan, tetapi tiga query lain menjadi lambat', w: 1440, h: 900 },
+      { src: 'proyek/queryclinic/rapor.jpg', alt: 'Rapor dengan film kelima pasien setelah sembuh', w: 1440, h: 900 },
+      { src: 'proyek/queryclinic/ponsel.jpg', alt: 'Tiga tampilan di HP: halaman awal, pasien yang sembuh, dan pilihan resep', w: 1440, h: 900 },
+    ],
+    tautan: [
+      { label: 'Mainkan', nilai: 'GitHub Pages', href: 'https://ravelino-r.github.io/QueryClinic/' },
+      { label: 'Lihat kode', nilai: 'GitHub', href: 'https://github.com/Ravelino-R/QueryClinic' },
     ],
   },
   {
