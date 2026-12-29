@@ -194,9 +194,9 @@ export const tempatEn = {
       },
       {
         nama: 'Backend Development Intern',
-        tempat: 'Telkom Indonesia, Jakarta',
+        tempat: 'Telkom Indonesia, Antares IoT platform team, Jakarta',
         waktu: 'Feb 2025 – Aug 2025',
-        isi: 'Built backend features in Golang, connected them to a React front end, and wrote and optimized database queries.',
+        isi: 'Built backend features in Golang and connected them to a React front end, optimized database queries, fixed API bugs, helped raise test coverage, and helped set up services on the production server.',
       },
       {
         nama: 'Full-Stack Development Intern',
@@ -210,11 +210,12 @@ export const tempatEn = {
     ],
     keahlian: [
       { nama: 'Programming languages', isi: 'Golang, C#, Java, Python, JavaScript, TypeScript, C++' },
-      { nama: 'Web', isi: 'React, Node.js, ASP.NET, Flask, Astro, Bootstrap, HTML, CSS' },
-      { nama: 'Databases', isi: 'PostgreSQL, SQL Server, MongoDB' },
-      { nama: 'Tools', isi: 'Git, Linux/WSL, Figma, Microsoft Excel' },
+      { nama: 'Web', isi: 'React, Node.js, ASP.NET, Flask, Astro, Three.js, Bootstrap, HTML, CSS' },
+      { nama: 'Databases', isi: 'PostgreSQL, SQL Server, MongoDB, Supabase' },
+      { nama: 'Testing', isi: 'Manual testing, test scenarios, bug reports, Vitest, Playwright' },
+      { nama: 'Tools', isi: 'Git, GitHub, GitLab, Docker, Linux/WSL, Figma, Microsoft Excel' },
       { nama: '3D in the browser', isi: 'Three.js. Every building on this island is made with code.' },
-      { nama: 'Attention to detail', isi: 'Phone layouts, keyboard access, automated tests' },
+      { nama: 'Attention to detail', isi: 'Phone layouts, keyboard access, reduced motion' },
     ],
   },
   kontak: {

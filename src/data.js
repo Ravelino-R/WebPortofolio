@@ -255,9 +255,9 @@ export const tempat = [
       },
       {
         nama: 'Magang backend',
-        tempat: 'Telkom Indonesia, Jakarta',
+        tempat: 'Telkom Indonesia, tim platform IoT Antares, Jakarta',
         waktu: 'Feb 2025 – Agu 2025',
-        isi: 'Membuat fitur backend dengan Golang, menghubungkannya ke tampilan React, serta menulis dan mengoptimalkan query database.',
+        isi: 'Membuat fitur backend dengan Golang dan menghubungkannya ke tampilan React, mengoptimalkan query database, memperbaiki bug API, ikut menaikkan cakupan tes, dan membantu menyiapkan layanan di server produksi.',
       },
       {
         nama: 'Magang full-stack',
@@ -271,11 +271,12 @@ export const tempat = [
     ],
     keahlian: [
       { nama: 'Bahasa pemrograman', isi: 'Golang, C#, Java, Python, JavaScript, TypeScript, C++' },
-      { nama: 'Web', isi: 'React, Node.js, ASP.NET, Flask, Astro, Bootstrap, HTML, CSS' },
-      { nama: 'Database', isi: 'PostgreSQL, SQL Server, MongoDB' },
-      { nama: 'Alat kerja', isi: 'Git, Linux/WSL, Figma, Microsoft Excel' },
+      { nama: 'Web', isi: 'React, Node.js, ASP.NET, Flask, Astro, Three.js, Bootstrap, HTML, CSS' },
+      { nama: 'Database', isi: 'PostgreSQL, SQL Server, MongoDB, Supabase' },
+      { nama: 'Pengujian', isi: 'Pengujian manual, skenario uji, laporan bug, Vitest, Playwright' },
+      { nama: 'Alat kerja', isi: 'Git, GitHub, GitLab, Docker, Linux/WSL, Figma, Microsoft Excel' },
       { nama: '3D di browser', isi: 'Three.js. Semua bangunan di pulau ini dibuat lewat kode.' },
-      { nama: 'Kerapian', isi: 'Tampilan ponsel, akses papan ketik, pengujian otomatis' },
+      { nama: 'Kerapian', isi: 'Tampilan ponsel, akses papan ketik, animasi yang bisa dikurangi' },
     ],
     tautan: [
       { label: 'Profil GitHub', href: 'https://github.com/Ravelino-R' },
