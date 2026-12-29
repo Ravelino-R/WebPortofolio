@@ -268,7 +268,6 @@ export const tempat = [
     ],
     pendidikan: [
       { nama: 'S1 Teknik Informatika', tempat: 'Universitas Tarumanagara', waktu: '2022 – 2026', isi: 'IPK 3,84 dari 4,00' },
-      { nama: 'SMA', tempat: 'SMA Negeri 1 Langke Rembong' },
     ],
     keahlian: [
       { nama: 'Bahasa pemrograman', isi: 'Golang, C#, Java, Python, JavaScript, TypeScript, C++' },

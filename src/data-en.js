@@ -207,7 +207,6 @@ export const tempatEn = {
     ],
     pendidikan: [
       { nama: "Bachelor's Degree in Informatics Engineering", tempat: 'Universitas Tarumanagara', waktu: '2022 – 2026', isi: 'GPA 3.84 / 4.00' },
-      { nama: 'Senior high school', tempat: 'SMA Negeri 1 Langke Rembong' },
     ],
     keahlian: [
       { nama: 'Programming languages', isi: 'Golang, C#, Java, Python, JavaScript, TypeScript, C++' },
