@@ -816,6 +816,59 @@ export function gabung(g, kecuali = []) {
   return g
 }
 
+// ---- Versi HP ----
+// Lambert jauh lebih murah dihitung daripada Standard, dan nyaris sama untuk permukaan yang tidak mengilap.
+const versiRingan = new Map()
+export function bahanRingan(b) {
+  if (!b.isMeshStandardMaterial) return b
+  if (!versiRingan.has(b)) {
+    const { color, emissive, emissiveIntensity, map, vertexColors, transparent, opacity, side, depthWrite, flatShading } = b
+    versiRingan.set(b, new THREE.MeshLambertMaterial({ color, emissive, emissiveIntensity, map, vertexColors, transparent, opacity, side, depthWrite, flatShading }))
+  }
+  return versiRingan.get(b)
+}
+const berwarna = new Map([THREE.FrontSide, THREE.DoubleSide].map((side) => [side, new THREE.MeshLambertMaterial({ vertexColors: true, side })]))
+const polos = (b) => b.isMeshStandardMaterial && !b.map && !b.vertexColors && !b.transparent && !b.emissive.getHex()
+
+// Seperti gabung, tetapi warna ditanam ke titik-titik bentuknya, jadi semua warna polos cukup satu kali digambar.
+export function satukan(g, kecuali = []) {
+  for (const o of kecuali) o.removeFromParent()
+  g.updateMatrixWorld(true)
+  const balik = g.matrixWorld.clone().invert()
+  const kelompok = new Map()
+  g.traverse((o) => {
+    if (!o.isMesh) return
+    const b = o.material
+    const bahan = polos(b) ? berwarna.get(b.side) : bahanRingan(b)
+    const kunci = `${bahan.uuid}${o.castShadow}`
+    if (!kelompok.has(kunci)) kelompok.set(kunci, { bahan, bayang: o.castShadow, terima: o.receiveShadow, geo: [] })
+    const geo = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()
+    if (polos(b)) {
+      if (b.flatShading) geo.computeVertexNormals()
+      geo.deleteAttribute('uv')
+      const n = geo.attributes.position.count, rgb = b.color.toArray()
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).map((_, i) => rgb[i % 3]), 3))
+    }
+    if (o !== g) geo.applyMatrix4(balik.clone().multiply(o.matrixWorld))
+    kelompok.get(kunci).geo.push(geo)
+  })
+  const jadi = [...kelompok.values()].map(({ bahan, bayang, terima, geo }) => {
+    const m = jala(geo.length > 1 ? mergeGeometries(geo) : geo[0], bahan)
+    m.castShadow = bayang
+    m.receiveShadow = terima
+    return m
+  })
+  g.clear()
+  if (g.isMesh) { // potongan bergerak yang berupa satu jala: isinya diganti di tempat
+    const [pertama, ...sisa] = jadi
+    g.geometry = pertama.geometry
+    g.material = pertama.material
+    if (sisa.length) g.add(...sisa)
+  } else g.add(...jadi)
+  if (kecuali.length) g.add(...kecuali)
+  return g
+}
+
 export const pembuat = { vila, dapur, rumah, kotakpos, lahan, toko, mesin, bioskop, lapangan, barbershop, tokobug, tokoramai, klinik }
 
 // Jarak tepi pulau dari pusat pada sudut tertentu (radian).
@@ -979,6 +1032,33 @@ export function burung() {
     return m
   })
   return tanpaBayang(g)
+}
+// Untuk HP: satu kawanan menjadi satu jala. Ujung sayap digerakkan dengan memindahkan titiknya.
+export function kawananRingan(burungnya) {
+  const posisi = [], warna = [], sayap = []
+  const badan = new THREE.ConeGeometry(0.07, 0.42, 5).rotateX(Math.PI / 2).toNonIndexed().attributes.position
+  burungnya.forEach(({ x, y, z }, i) => {
+    for (let k = 0; k < badan.count; k++) posisi.push(badan.getX(k) + x, badan.getY(k) + y, badan.getZ(k) + z)
+    for (const s of [-1, 1]) {
+      posisi.push(x, y, z + 0.12, x, y, z - 0.1)
+      sayap.push({ titik: posisi.length / 3, x, y, s, fase: i * 0.7 })
+      posisi.push(x + s * 0.6, y, z - 0.12)
+    }
+  })
+  const geo = new THREE.BufferGeometry()
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(posisi, 3))
+  geo.computeVertexNormals()
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(posisi.map(() => 1), 3))
+  const m = new THREE.Mesh(geo, berwarna.get(THREE.DoubleSide))
+  m.userData.kepak = (waktu) => {
+    const p = geo.attributes.position
+    for (const { titik, x, y, s, fase } of sayap) {
+      const sudut = Math.sin(waktu * 7 + fase) * 0.55
+      p.setXY(titik, x + s * 0.6 * Math.cos(sudut), y + 0.6 * Math.sin(sudut))
+    }
+    p.needsUpdate = true
+  }
+  return m
 }
 const bahanSayap = new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide })
 

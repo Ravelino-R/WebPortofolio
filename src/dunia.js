@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import { pembuat, pulau, airTerjun, pohon, palem, tiangLampu, mobil, awan, balon, pulauKecil, burung, layangan, letak, jala, gabung, kaca, lampu } from './bangunan.js'
+import { pembuat, pulau, airTerjun, pohon, palem, tiangLampu, mobil, awan, balon, pulauKecil, burung, layangan, letak, jala, gabung, satukan, bahanRingan, kawananRingan, kaca, lampu } from './bangunan.js'
 import { AIR_TERJUN, PETAK, LEBAR, selisih } from './tata-letak.js'
 
 const JARAK_BANGUNAN = 12.5
@@ -33,7 +33,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   const penggambar = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, alpha: true })
   penggambar.setPixelRatio(Math.min(devicePixelRatio, 2))
   penggambar.shadowMap.enabled = true
-  // Di HP dan tablet, bayangan digambar sekali saja dan lampu malam berupa pendar di tanah.
+  // Di HP dan tablet, potongan yang warnanya polos disatukan (satukan), bayangan digambar sekali saja dan lampu malam berupa pendar di tanah.
   // PointLight dihitung untuk setiap titik di layar walau kekuatannya nol, jadi terlalu berat untuk HP.
   const ringan = matchMedia('(pointer: coarse)').matches
   if (ringan) Object.assign(penggambar.shadowMap, { autoUpdate: false, needsUpdate: true })
@@ -51,19 +51,24 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   adegan.add(langit, matahari)
 
   // Pulau dan isinya
+  const ringkas = ringan ? satukan : (g) => g
   const daratan = pulau()
   adegan.add(daratan)
   const pohonBesar = daratan.children.find((o) => o.userData.id === 'pohon')
-  const terjun = airTerjun(AIR_TERJUN)
+  ringkas(daratan, [ringkas(pohonBesar)])
+  const terjun = ringkas(airTerjun(AIR_TERJUN))
   adegan.add(terjun)
 
   const lampuMalam = []
   const titikPendar = new Map()
   const bangunan = new Map()
   const sasaran = [pohonBesar]
+  const jalanJalan = new THREE.Group()
   for (const t of tempat) {
     const g = pembuat[t.bangunan](t.warna)
-    gabung(g, [g.userData.apung, ...(g.userData.bagian ?? [])].filter(Boolean))
+    const bergerak = [g.userData.apung, ...(g.userData.bagian ?? [])].filter(Boolean)
+    gabung(g, bergerak)
+    ringkas(g, bergerak.map((o) => ringkas(o)))
     g.userData.gerak?.(5) // pose diam untuk pengunjung yang mengurangi gerakan
     g.position.copy(letak(t.sudut, JARAK_BANGUNAN))
     const hadap = t.hadap ?? t.sudut
@@ -75,7 +80,8 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     jalan.castShadow = false
     jalan.position.copy(letak(t.sudut, 10.2)).setY(0.02)
     jalan.rotation.y = rad(t.sudut)
-    adegan.add(g, jalan)
+    jalanJalan.add(jalan)
+    adegan.add(g)
     const diLampu = letak(t.sudut, JARAK_BANGUNAN).add(letak(hadap, 0.9))
     if (ringan) { titikPendar.set(t.id, diLampu); continue }
     const cahaya = new THREE.PointLight('#ffb347', 0, 7, 1.6)
@@ -83,6 +89,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     lampuMalam.push(cahaya)
     adegan.add(cahaya)
   }
+  adegan.add(ringkas(jalanJalan))
   const pendar = ringan ? buatPendar([...titikPendar.values()]) : null
   // Satu lampu sungguhan yang pindah ke bangunan yang sedang dibuka.
   const lampuFokus = ringan ? new THREE.PointLight('#ffb347', 0, 7, 1.6) : null
@@ -107,9 +114,9 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     tanam(petak + 5, 12, 0.95, i + 3)
     tanam(petak - 4, 10.8, 0.6, 0)
   }
-  adegan.add(gabung(hiasan))
+  adegan.add(ringkas(gabung(hiasan)))
 
-  const mobilnya = mobil()
+  const mobilnya = ringkas(mobil())
   mobilnya.userData.id = 'mobil'
   sasaran.push(mobilnya)
   if (ringan) { // bayangannya tidak ikut berjalan, jadi diganti bercak gelap di bawah mobil
@@ -134,17 +141,20 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     [pulauKecil('palem'), 26, 2.5, 5.9, 1.2, 0.004, 0.3],
     ...[[34, 4, 3.45, 2.2], [36, 1, 2.9, 2.6], [30, 6, 4.2, 1.7], [32, -6, 3.85, 2.3], [28, 5, 1.7, 1.6], [30, -3, 1.3, 2], [27, -8, 0.3, 1.8], [31, -7, 5.1, 2.2], [35, 5.5, 5.6, 1.8], [37, -9, 2.4, 2.6]]
       .map(([r, y, a, s]) => [awan(), r, y, a, s, 0.015, 0]),
-  ].map(([o, r, y, a, s, laju, ayun]) => { adegan.add(o); return { o, r: r + 3, y, a, s, laju, ayun } })
+  ].map(([o, r, y, a, s, laju, ayun]) => { adegan.add(ringkas(o)); return { o, r: r + 3, y, a, s, laju, ayun } })
 
   const kawanan = [[22, 6.5, 0.13, 1, 7], [28, 4.5, -0.1, 3.6, 5]].map(([r, y, laju, a, n]) => {
-    const g = new THREE.Group()
-    for (let i = 0; i < n; i++) {
-      const b = burung()
+    const tempatnya = Array.from({ length: n }, (_, i) => {
       const sisi = i % 2 ? 1 : -1, baris = Math.ceil(i / 2)
-      b.position.set(sisi * baris * 0.85, baris * 0.12, -baris * 0.75)
+      return new THREE.Vector3(sisi * baris * 0.85, baris * 0.12, -baris * 0.75)
+    })
+    const g = ringan ? kawananRingan(tempatnya) : new THREE.Group()
+    if (!ringan) tempatnya.forEach((p, i) => {
+      const b = burung()
+      b.position.copy(p)
       b.userData.fase = i * 0.7
       g.add(b)
-    }
+    })
     adegan.add(g)
     return { g, r, y, laju, a }
   })
@@ -152,6 +162,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   // Layang-layang terikat di tepi pulau
   const layang = [[-75, '#e4483b', '#ffbe3d', 7.5], [105, '#2f6f86', '#ff9d8a', 8.5], [-135, '#ffbe3d', '#2c5d49', 7]].map(([s, w1, w2, y], i) => {
     const o = layangan(w1, w2)
+    ringkas(o, [o.userData.ekor])
     const pangkal = letak(s, 15)
     const tali = new THREE.Line(new THREE.BufferGeometry().setFromPoints([pangkal, pangkal]), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.7 }))
     tali.frustumCulled = false
@@ -309,8 +320,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     matahari.color.lerpColors(warna.siang, warna.malam, m)
     matahari.intensity = 2.8 - 2.1 * m
     langit.intensity = 1.5 - 1.0 * m
-    kaca.emissiveIntensity = 1.1 * m
-    lampu.emissiveIntensity = 2 * m
+    for (const [b, kuat] of [[kaca, 1.1], [lampu, 2]]) b.emissiveIntensity = bahanRingan(b).emissiveIntensity = kuat * m
     for (const l of lampuMalam) l.intensity = 10 * m
     if (pendar) { pendar.visible = m > 0; pendar.material.opacity = 0.6 * m }
     bintang.material.opacity = m
@@ -370,6 +380,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
       for (const m of melayang) m.a += dt * m.laju
       for (const k of kawanan) {
         k.a += dt * k.laju
+        k.g.userData.kepak?.(waktu)
         for (const b of k.g.children) {
           const kepak = Math.sin(waktu * 7 + b.userData.fase) * 0.55
           b.userData.sayap[0].rotation.z = -kepak
