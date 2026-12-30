@@ -8,10 +8,35 @@ const JARI_JALAN = 8.85
 const rad = THREE.MathUtils.degToRad
 const halus = (t) => t * t * (3 - 2 * t)
 
+// Lingkaran yang memudar ke tepi, dipakai untuk pendar lampu dan bercak bayangan.
+function gradasi() {
+  const k = Object.assign(document.createElement('canvas'), { width: 64, height: 64 })
+  const c = k.getContext('2d')
+  const w = c.createRadialGradient(32, 32, 0, 32, 32, 32)
+  w.addColorStop(0, '#fff')
+  w.addColorStop(0.5, '#ffffff70')
+  w.addColorStop(1, '#fff0')
+  c.fillStyle = w
+  c.fillRect(0, 0, 64, 64)
+  return new THREE.CanvasTexture(k)
+}
+
+function buatPendar(titik) {
+  const bahan = new THREE.MeshBasicMaterial({ map: gradasi(), color: '#ffa640', transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })
+  const m = new THREE.InstancedMesh(new THREE.PlaneGeometry(8, 8).rotateX(-Math.PI / 2), bahan, titik.length)
+  titik.forEach((p, i) => m.setMatrixAt(i, new THREE.Matrix4().makeTranslation(p.x, 0.16, p.z)))
+  m.frustumCulled = false
+  return m
+}
+
 export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, gerak }) {
   const penggambar = new THREE.WebGLRenderer({ canvas: kanvas, antialias: true, alpha: true })
   penggambar.setPixelRatio(Math.min(devicePixelRatio, 2))
   penggambar.shadowMap.enabled = true
+  // Di HP dan tablet, bayangan digambar sekali saja dan lampu malam berupa pendar di tanah.
+  // PointLight dihitung untuk setiap titik di layar walau kekuatannya nol, jadi terlalu berat untuk HP.
+  const ringan = matchMedia('(pointer: coarse)').matches
+  if (ringan) Object.assign(penggambar.shadowMap, { autoUpdate: false, needsUpdate: true })
   const adegan = new THREE.Scene()
   const kamera = new THREE.PerspectiveCamera(35, 1, 0.5, 300)
 
@@ -33,6 +58,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   adegan.add(terjun)
 
   const lampuMalam = []
+  const titikPendar = new Map()
   const bangunan = new Map()
   const sasaran = [pohonBesar]
   for (const t of tempat) {
@@ -49,11 +75,18 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     jalan.castShadow = false
     jalan.position.copy(letak(t.sudut, 10.2)).setY(0.02)
     jalan.rotation.y = rad(t.sudut)
+    adegan.add(g, jalan)
+    const diLampu = letak(t.sudut, JARAK_BANGUNAN).add(letak(hadap, 0.9))
+    if (ringan) { titikPendar.set(t.id, diLampu); continue }
     const cahaya = new THREE.PointLight('#ffb347', 0, 7, 1.6)
-    cahaya.position.copy(letak(t.sudut, JARAK_BANGUNAN)).add(letak(hadap, 0.9)).setY(1.7)
+    cahaya.position.copy(diLampu).setY(1.7)
     lampuMalam.push(cahaya)
-    adegan.add(g, jalan, cahaya)
+    adegan.add(cahaya)
   }
+  const pendar = ringan ? buatPendar([...titikPendar.values()]) : null
+  // Satu lampu sungguhan yang pindah ke bangunan yang sedang dibuka.
+  const lampuFokus = ringan ? new THREE.PointLight('#ffb347', 0, 7, 1.6) : null
+  if (ringan) adegan.add(pendar, lampuFokus)
 
   const hiasan = new THREE.Group()
   const taruh = (o, sudut, r, putar = sudut) => {
@@ -79,6 +112,12 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   const mobilnya = mobil()
   mobilnya.userData.id = 'mobil'
   sasaran.push(mobilnya)
+  if (ringan) { // bayangannya tidak ikut berjalan, jadi diganti bercak gelap di bawah mobil
+    mobilnya.traverse((o) => { o.castShadow = false })
+    const bercak = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.25).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: gradasi(), color: '#1d2a1c', transparent: true, opacity: 0.75, depthWrite: false }))
+    bercak.position.y = 0.015
+    mobilnya.add(bercak)
+  }
   adegan.add(mobilnya)
 
   // Benda langit mengorbit pulau: [benda, jari-jari, tinggi, sudut, ukuran, kecepatan, ayunan]
@@ -213,6 +252,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
   }
   function fokus(id, langsung = false) {
     fokusId = id
+    if (ringan && titikPendar.has(id)) lampuFokus.position.copy(titikPendar.get(id)).setY(1.7)
     const ke = pandangan(id)
     kendali.minDistance = id ? 5 : 23
     kendali.maxDistance = id ? ke.bola.radius * 1.5 : ke.bola.radius * 1.35
@@ -272,6 +312,7 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
     kaca.emissiveIntensity = 1.1 * m
     lampu.emissiveIntensity = 2 * m
     for (const l of lampuMalam) l.intensity = 10 * m
+    if (pendar) { pendar.visible = m > 0; pendar.material.opacity = 0.6 * m }
     bintang.material.opacity = m
     kunang.material.opacity = m
   }
@@ -320,6 +361,8 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
       const m = malamKini + Math.sign(malamTuju - malamKini) * dt * 1.2
       aturCahaya(g && Math.abs(malamTuju - malamKini) > dt * 1.2 ? m : malamTuju)
     }
+
+    if (ringan) lampuFokus.intensity += ((fokusId ? 10 * malamKini : 0) - lampuFokus.intensity) * k
 
     if (g) {
       sudutMobil += dt * 0.17
