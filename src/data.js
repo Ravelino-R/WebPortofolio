@@ -310,6 +310,7 @@ export const tempat = [
     ],
     tautan: [
       { label: 'Profil GitHub', href: 'https://github.com/Ravelino-R' },
+      { label: 'Portofolio versi 2D', nilai: 'Satu garis', href: 'https://ravelino-r.github.io/SatuGaris/' },
       { label: 'Unduh CV', nilai: 'PDF, bahasa Inggris', href: 'Ravelino_Radissey_CV.pdf' }, // filenya di public/
     ],
   },

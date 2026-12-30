@@ -12,6 +12,8 @@ export const tautanEn = {
   Mainkan: 'Play',
   'Lihat kode': 'View code',
   'Profil GitHub': 'GitHub profile',
+  'Portofolio versi 2D': '2D version of this portfolio',
+  'Satu garis': 'One line',
   'Unduh CV': 'Download CV',
   'PDF, bahasa Inggris': 'PDF',
   WhatsApp: 'WhatsApp',
