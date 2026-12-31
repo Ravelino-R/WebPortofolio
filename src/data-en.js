@@ -218,13 +218,13 @@ export const tempatEn = {
         nama: 'Backend Development Intern',
         tempat: 'Telkom Indonesia, Antares IoT platform team, Jakarta',
         waktu: 'Feb 2025 – Aug 2025',
-        isi: 'Built backend features in Golang and connected them to a React front end, optimized database queries, fixed API bugs, helped raise test coverage, and helped set up services on the production server.',
+        isi: 'Helped migrate data from MongoDB to a new database and checked the results, built backend features in Golang connected to a React front end, wrote database queries, and helped set up services on the production server.',
       },
       {
         nama: 'Full-Stack Development Intern',
         tempat: 'LSIDB, Universitas Tarumanagara, West Jakarta',
         waktu: 'Aug 2024 – Dec 2024',
-        isi: 'Built web features with ASP.NET, responsive interfaces with Bootstrap, APIs for internal systems, and SQL Server stored procedures.',
+        isi: 'Built a page for official student letters as a practice project, with ASP.NET, CSS, JavaScript and SQL Server.',
       },
     ],
     pendidikan: [

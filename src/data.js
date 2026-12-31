@@ -287,13 +287,13 @@ export const tempat = [
         nama: 'Magang backend',
         tempat: 'Telkom Indonesia, tim platform IoT Antares, Jakarta',
         waktu: 'Feb 2025 – Agu 2025',
-        isi: 'Membuat fitur backend dengan Golang dan menghubungkannya ke tampilan React, mengoptimalkan query database, memperbaiki bug API, ikut menaikkan cakupan tes, dan membantu menyiapkan layanan di server produksi.',
+        isi: 'Ikut memindahkan data dari MongoDB ke database baru dan mengecek hasilnya, membuat fitur backend dengan Golang yang terhubung ke tampilan React, menulis query database, dan membantu menyiapkan layanan di server produksi.',
       },
       {
         nama: 'Magang full-stack',
         tempat: 'LSIDB, Universitas Tarumanagara, Jakarta Barat',
         waktu: 'Agu 2024 – Des 2024',
-        isi: 'Membuat fitur web dengan ASP.NET, tampilan responsif dengan Bootstrap, API untuk sistem internal, dan stored procedure di SQL Server.',
+        isi: 'Membuat halaman surat keterangan untuk layanan mahasiswa sebagai proyek latihan, dengan ASP.NET, CSS, JavaScript, dan SQL Server.',
       },
     ],
     pendidikan: [
