@@ -418,21 +418,27 @@ export function buatDunia({ kanvas, wadahLabel, tempat, geserPandang, pilih, ger
       if (o.userData.apung && g) { o.userData.apung.position.y = 2 + Math.sin(waktu * 2) * 0.1; o.userData.apung.rotation.y = waktu * 0.8 }
     }
     for (const l of label) {
-      l.lebar ||= l.b.offsetWidth
+      if (!l.lebar) { l.lebar = l.b.offsetWidth; l.tinggi = l.teks.offsetHeight }
       const batas = l.lebar / 2 + 8
       v.copy(l.titik).project(kamera)
       l.x = THREE.MathUtils.clamp(((v.x + 1) / 2) * lebar, batas, lebar - batas)
       l.y = ((1 - v.y) / 2) * tinggi
       l.z = v.z
-      l.b.style.transform = `translate(-50%, -50%) translate(${l.x}px, ${l.y}px)`
       l.b.classList.toggle('sorot', sorot === l.id)
     }
-    // Kalau dua label bertumpuk, yang lebih dekat ke kamera menang. Yang kalah tetap muncul saat difokus.
+    // Kalau dua label bertumpuk, yang lebih dekat ke kamera tetap di tempat dan yang lain naik sedikit.
+    // Yang harus naik terlalu jauh disembunyikan, tetapi tetap muncul saat difokus.
     const tampil = []
     for (const l of [...label].sort((a, b) => a.z - b.z)) {
-      const tabrak = tampil.some((o) => Math.abs(o.x - l.x) < (o.lebar + l.lebar) / 2 && Math.abs(o.y - l.y) < 30)
-      l.b.classList.toggle('kalah', tabrak && sorot !== l.id)
-      if (!tabrak) tampil.push(l)
+      const asal = l.y
+      const penghalang = () => tampil.find((o) => Math.abs(o.x - l.x) < (o.lebar + l.lebar) / 2 + 4 && Math.abs(o.y - l.y) < (o.tinggi + l.tinggi) / 2 + 3.5)
+      let o
+      while ((o = penghalang()) && asal - l.y <= 48) l.y = o.y - (o.tinggi + l.tinggi) / 2 - 4
+      const kalah = asal - l.y > 48
+      if (kalah) l.y = asal
+      else tampil.push(l)
+      l.b.classList.toggle('kalah', kalah && sorot !== l.id)
+      l.b.style.transform = `translate(-50%, -50%) translate(${l.x}px, ${l.y}px)`
     }
     penggambar.render(adegan, kamera)
   }
